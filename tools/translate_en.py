@@ -1,0 +1,244 @@
+"""Builds the English pages (US) from the Spanish ones.
+
+  index.html         -> en/index.html
+  caso-galeria.html  -> en/gallery-case.html
+
+The Spanish file stays the source. Every visible text node is looked up in TEXT, so a Spanish sentence
+that changes without its translation being updated stops the build (nothing goes out half-translated).
+RAW holds the few strings that are not plain text nodes: attributes, script strings, paths and links.
+
+Run:  python3 tools/translate_en.py
+"""
+import re, sys, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# text nodes shared by both pages
+COMMON = {
+    "Proyectos": "Work", "Sobre mí": "About", "Ideas": "Notes",
+    "Hablemos por WhatsApp": "Let's talk on WhatsApp",
+    "Web": "Web", "Rig": "Rig", "ES": "ES", "Instrument Serif": "Instrument Serif", "Newsreader": "Newsreader", "Fraunces": "Fraunces",
+}
+
+TEXT = {
+    "index.html": {
+        "Pasa por el menú: la bandada dibuja cada apartado.": "Hover the menu: the flock draws each section.",
+        "Automatización": "Automation", "con ojo crítico.": "with a critical eye.",
+        "Sistemas diseñados para durar.": "Systems built to last.",
+        "Consultoría de IA para galerías de arte y empresas.": "AI consulting for art galleries and businesses.",
+        "La primera conversación es gratis": "The first conversation is free",
+        "Panel de prueba (se quita al publicar)": "Test panel (removed before launch)",
+        "Dirección": "Direction", "Sala": "Room", "Campo editado": "Edited field", "Letra": "Type",
+        "Hora": "Time", "Ahora": "Now", "Calculando tu cielo…": "Working out your sky…",
+        "Casos que se pueden": "Cases worth", "contar": "telling", ".": ".",
+        "Cada caso es un universo propio: su problema, su sistema y lo que cambió. Se recorren por etapas.":
+            "Each case is its own world: the problem, the system, and what changed. You walk through it stage by stage.",
+        "Caso 01 · Galería de arte · Web, contenido y redes": "Case 01 · Art gallery · Website, content and social",
+        "Una galería que publica cada semana": "A gallery that publishes every week",
+        "Ver el caso": "Read the case", "en preparación": "in progress",
+        "Caso 02 · Pyme de servicios · Procesos y cobros": "Case 02 · Service business · Operations and billing",
+        "Lo repetitivo, en silencio": "The repetitive work, done quietly",
+        "¿Tu caso,": "Your case,", "el siguiente?": "next?",
+        "De las letras y las salas": "From literature and galleries", "a los": "to", "sistemas": "systems",
+        "Letras": "Letters", "Foto · primeros años ·": "Photo · early years ·", "pendiente": "to come",
+        "01 · La Habana · 2008–2013": "01 · Havana · 2008–2013", "Empecé": "I started by", "leyendo": "reading",
+        "Estudié Letras en la Universidad de La Habana. De ahí me quedó una costumbre: preguntar qué significa cada palabra antes de usarla.":
+            "I studied Hispanic philology at the University of Havana. It left me with a habit: asking what each word means before using it.",
+        "Hoy hago lo mismo con los datos de una empresa: antes de automatizar nada, acordamos qué es una venta, un cliente, un pedido.":
+            "I do the same with a company's data today: before automating anything, we agree on what a sale, a client or an order actually is.",
+        "Arte": "Art", "Foto · en sala, montaje o inauguración ·": "Photo · in a gallery, an install or an opening ·",
+        "02 · Panamá y El Salvador · 2015–2024": "02 · Panama and El Salvador · 2015–2024",
+        "Años entre": "Years in", "galerías": "galleries",
+        "Ocho años en NG Art Gallery, en Panamá, y después en Galería 1-2-3, en El Salvador: curaduría, ventas en ferias, textos, catálogos, montaje, fotografía y webs. Escribí de arte para Art Nexus, Artecubano y Art On Cuba, y coedité el catálogo razonado de Servando Cabrera Moreno en la Fundación Los Carbonell.":
+            "Eight years at NG Art Gallery in Panama, then Galería 1-2-3 in El Salvador: curating, art fair sales, writing, catalogs, installs, photography and websites. I wrote about art for Art Nexus, Artecubano and Art On Cuba, and co-edited the catalogue raisonné of Servando Cabrera Moreno at the Fundación Los Carbonell.",
+        "Ahí aprendí que una exposición es un sistema: cada pieza solo tiene sentido por cómo se relaciona con las demás.":
+            "That is where I learned that an exhibition is a system: each piece only makes sense through its relation to the others.",
+        "Cruce": "Crossing", "Foto · trabajando, en España ·": "Photo · at work, in Spain ·",
+        "03 · Alicante · desde 2023": "03 · Alicante · since 2023",
+        "Un proceso se": "A process is", "cura": "curated", "como una sala.": "like a gallery.",
+        "Llegué a Alicante para el Máster en Comunicación e Industrias Creativas de la Universidad de Alicante. Allí diseñé el protocolo para digitalizar los carteles de la habanera de Torrevieja, que hoy se consultan en RUA y Europeana. Después empecé a ordenar los procesos de empresas y a construir sistemas con Claude, n8n y Notion.":
+            "I came to Alicante for the Master's in Communication and Creative Industries at the University of Alicante. There I designed the protocol to digitize the Torrevieja habanera poster collection, now available on RUA and Europeana. Then I started untangling how companies work and building systems with Claude, n8n and Notion.",
+        "Ordenar un flujo de trabajo se parece a montar una exposición: se quita lo que sobra, se ordena el recorrido y se deja respirar lo importante.":
+            "Sorting out a workflow is a lot like hanging a show: take out what's extra, set the route, and give what matters room to breathe.",
+        "Hoy": "Now", "Foto · retrato actual ·": "Photo · current portrait ·", "04 · Hoy": "04 · Now",
+        "Sistemas diseñados para": "Systems built to", "durar": "last",
+        "Hoy diseño sistemas con IA para galerías de arte y pymes. Escucho cómo trabajas, lo documento, automatizo lo repetitivo y dejo lo importante en tus manos.":
+            "Today I design AI systems for art galleries and small businesses. I listen to how you work, write it down, automate the repetitive parts and leave what matters in your hands.",
+        "Lo que monto tiene que seguir funcionando cuando yo ya no esté mirando.":
+            "What I build has to keep working when I'm no longer watching.",
+        "El": "The", "cuaderno": "notebook",
+        "Notas, ensayos y bocetos de proyectos. Una nueva cada dos semanas.": "Notes, essays and project sketches. A new one every two weeks.",
+        "Nota · datos": "Note · data", "Antes de automatizar, define tus palabras": "Before you automate, define your words",
+        "Por qué una IA puede hacer la consulta perfecta y darte la cifra equivocada.": "Why an AI can run the perfect query and still hand you the wrong number.",
+        "Borrador": "Draft", "Ensayo · método": "Essay · method",
+        "Una exposición es un sistema": "An exhibition is a system",
+        "Lo que la curaduría enseña sobre diseñar flujos de trabajo con agentes.": "What curating teaches about designing workflows with agents.",
+        "En proceso": "In progress", "Boceto · servicio": "Sketch · service",
+        "La capa que nadie vende": "The layer nobody sells",
+        "Revisar y registrar: lo que hace que un sistema con IA dure.": "Review and record: what makes an AI system last.",
+        "Idea": "Idea", "¿Hablamos de cómo trabajas?": "Shall we talk about how you work?",
+        "La primera conversación es gratis · Created by Rigo": "The first conversation is free · Created by Rigo",
+    },
+    "caso-galeria.html": {
+        "← Created by Rigo": "← Created by Rigo", "Caso 01": "Case 01",
+        "Galería de arte contemporáneo · Centroamérica": "Contemporary art gallery · Central America",
+        "Web + contenido + redes": "Website + content + social", "2025–2026": "2025–2026",
+        "Una galería que publica cada semana sin que nadie se quede sin tiempo para el arte.":
+            "A gallery that publishes every week without anyone running out of time for the art.",
+        "Desliza: el caso se cuenta en seis etapas ↓": "Scroll: the case unfolds in six stages ↓",
+        "Cliente": "Client", "Galería de arte contemporáneo con décadas de trayectoria, equipo pequeño.":
+            "A contemporary art gallery with decades of history and a small team.",
+        "Problema": "Problem", "No tenía web. Su presencia dependía de Instagram.": "It had no website. Its presence depended on Instagram.",
+        "confirmar": "to confirm", "Solución": "Solution",
+        "Web propia y un equipo de agentes que investiga, propone, redacta y mantiene, con personas que deciden.":
+            "Its own website and a team of agents that research, propose, write and maintain, with people making the calls.",
+        "Resultado": "Result", "2–3 publicaciones a la semana con": "2–3 posts a week with", "X": "X",
+        "h de trabajo humano.": "hours of human work.",
+        "Cifras estimadas: antes no existía web con la que comparar. Galería anónima por decisión del proyecto.":
+            "Estimated figures: there was no earlier website to compare against. The gallery stays anonymous by project decision.",
+        "01": "01", "Cómo se trabajaba": "How it worked before", "Antes no había web": "There was no website",
+        "La galería existía en sala, en ferias y en Instagram. No tenía una web propia donde quedaran sus exposiciones, sus artistas o su forma de pensar el arte.":
+            "The gallery lived in its space, at art fairs and on Instagram. It had no website of its own to hold its exhibitions, its artists or its way of thinking about art.",
+        "Lo habitual en el sector, cuando una galería sí tiene web, es una página estática: una rejilla de artistas y obras, alguna nota cuando abre una exposición, y nada más. Sin medir visitas, sin estrategia digital, sin nadie que la revise ni la alimente.":
+            "When a gallery does have a website, the norm in the sector is a static page: a grid of artists and works, a note when a show opens, and little else. No traffic tracking, no digital strategy, nobody reviewing or feeding it.",
+        "Confirmar: ¿cómo se comunicaban antes las exposiciones (Instagram, correo, WhatsApp)?":
+            "To confirm: how were exhibitions announced before (Instagram, email, WhatsApp)?",
+        "Tener web era lo fácil. Sostenerla, no.": "Having a website was the easy part. Keeping it alive was not.",
+        "Una web de galería no muere por mal diseño: muere porque nadie la alimenta. El equipo es pequeño, la sala y los coleccionistas van primero, e Instagram se come la energía que queda.":
+            "A gallery website doesn't die from bad design: it dies because nobody feeds it. The team is small, the space and the collectors come first, and Instagram eats whatever energy is left.",
+        "El problema real era otro:": "The real problem was something else:",
+        "cómo publicar con constancia y con criterio": "how to publish steadily and with judgment",
+        ", posicionar la galería en buscadores y en las respuestas de las IA, sin quitarle horas al trabajo con los artistas.":
+            ", and get the gallery found in search engines and AI answers, without taking hours away from the work with artists.",
+        "Automatizar lo repetitivo. Proteger lo que es de la galería.": "Automate the repetitive. Protect what belongs to the gallery.",
+        "Lo hacen los agentes": "The agents do", "Revisar cada semana qué pasa en el mundo del arte": "Review what's happening in the art world each week",
+        "Proponer temas para publicar": "Propose topics to publish", "Redactar los artículos del blog": "Write the blog articles",
+        "Editar y optimizar la web cada cierto tiempo (buscadores y respuestas de IA)": "Edit and optimize the site periodically (search engines and AI answers)",
+        "Redactar los textos de Instagram cuando el equipo los pide": "Write Instagram captions when the team asks",
+        "Lo deciden las personas": "People decide", "Qué temas se publican": "Which topics get published",
+        "La voz curatorial y el tono de la galería": "The curatorial voice and the gallery's tone",
+        "Las fotos y lo que se enseña": "The photos and what gets shown",
+        "La relación con artistas y coleccionistas": "Relationships with artists and collectors",
+        "Confirmar quién aprueba antes de publicar": "To confirm: who approves before publishing",
+        "Dos frentes en paralelo que se alimentan entre sí": "Two fronts in parallel, feeding each other",
+        "La web": "The website",
+        "tiene un equipo editorial de agentes en cadena: uno revisa temas relacionados con el mundo del arte, otro propone los de la semana, otro redacta y el último publica en Webflow. El flujo corre dos o tres veces por semana.":
+            "has an editorial team of agents working in sequence: one scans art-world topics, one proposes the week's picks, one writes, and the last publishes to Webflow. The flow runs two or three times a week.",
+        "Instagram": "Instagram",
+        "avanza por su lado, con un agente que redacta los textos de las fotos que propone el equipo. Lo que funciona en una red alimenta a la otra.":
+            "runs on its own track, with an agent that writes captions for the photos the team picks. What works on one channel feeds the other.",
+        "A la izquierda, el sistema dibujado por capas: la misma plantilla que usamos en todos los casos, para que se puedan comparar.":
+            "On the left, the system drawn in layers: the same template used in every case, so they can be compared.",
+        "Lo que cambió": "What changed", "De cero a una web viva:": "From nothing to a living website:",
+        "publica dos o tres veces por semana.": "it publishes two or three times a week.",
+        "Tiempo del equipo:": "Team time:", "horas a la semana frente a las": "hours a week, against the",
+        "Y": "Y", "que costaría hacerlo a mano (estimación).": "it would take by hand (estimate).",
+        "Presencia en buscadores y en respuestas de IA:": "Presence in search and AI answers:",
+        "informes periódicos de tráfico y posicionamiento.": "regular traffic and ranking reports.",
+        "Añadir una cifra real de Analytics": "Add a real Analytics figure",
+        "Las cifras son estimaciones: no había una web anterior con la que medir el antes.":
+            "The figures are estimates: there was no earlier website to measure the before.",
+        "Lo que aprendimos y cómo se mantiene": "What we learned and how it's maintained",
+        "La propuesta semanal de temas mantiene a las personas al mando: el sistema sugiere, la galería decide.":
+            "The weekly topic proposal keeps people in charge: the system suggests, the gallery decides.",
+        "Confirmar: qué falló al principio y cómo se corrigió": "To confirm: what failed at first and how it was fixed",
+        "Mantenimiento:": "Maintenance:", "revisiones periódicas de la web y del rendimiento.": "regular reviews of the site and its performance.",
+        "Siguiente mejora:": "Next improvement:",
+        "una revisión automática antes de publicar (otro modelo comprueba el texto contra las reglas de la galería) y un registro de todo lo que se hace.":
+            "an automatic check before publishing (a second model tests the text against the gallery's rules) and a log of everything that gets done.",
+        "¿Tu galería también publica": "Does your gallery also publish", "menos de lo que quisiera?": "less than it would like?",
+        "La primera conversación es gratis.": "The first conversation is free.",
+        "Sala · ferias": "Space · fairs", "web": "website", "no existía": "didn't exist",
+        "ganas de publicar": "wish to publish", "la web muere": "the site dies", "agentes": "agents", "personas": "people",
+        "Modelo": "Model", "Claude": "Claude", "Orquestación": "Orchestration",
+        "Equipo editorial en cadena · agente de Instagram": "Editorial agents in sequence · Instagram agent",
+        "Memoria": "Memory", "Qué automatizar y qué no": "What to automate and what not to", "El problema de verdad": "The real problem",
+        "El sistema": "The system", "Resultados": "Results", "Aprendizajes y mantenimiento": "Lessons and maintenance", "Notion: referencias, temas publicados, tono": "Notion: references, published topics, tone",
+        "Herramientas": "Tools", "Webflow (CMS) · Google Analytics": "Webflow (CMS) · Google Analytics",
+        "Revisión": "Review", "Persona que aprueba · próximamente revisión automática": "A person approves · automatic check coming soon",
+        "publicaciones / mes": "posts / month", "ilustrativo · cifras reales pendientes": "illustrative · real figures to come",
+        "revisar": "review", "ajustar": "adjust", "EN": "ES",
+    },
+}
+
+WA_ES = "Hola%20Rigo%2C%20vengo%20de%20tu%20web"
+WA_EN = "Hi%20Rigo%2C%20I%20found%20you%20through%20your%20website"
+RAW = {
+    "index.html": [
+        ('<html lang="es">', '<html lang="en">'),
+        ("<title>Created by Rigo · Automatización con ojo crítico</title>", "<title>Created by Rigo · Automation with a critical eye</title>"),
+        ('content="Consultoría de IA y automatización para galerías de arte y pymes. Documento cómo trabajas, automatizo lo repetitivo y dejo lo importante en tus manos. Primera conversación gratis."',
+         'content="AI and automation consulting for art galleries and small businesses. I document how you work, automate the repetitive parts and leave what matters in your hands. First conversation free."'),
+        ('<link rel="canonical" href="https://createdbyrigo.com/">', '<link rel="canonical" href="https://createdbyrigo.com/en/">'),
+        ('content="es_ES"', 'content="en_US"'),
+        ('content="Automatización con ojo crítico. Sistemas diseñados para durar."', 'content="Automation with a critical eye. Systems built to last."'),
+        ('content="Consultoría de IA y automatización para galerías de arte y pymes."', 'content="AI and automation consulting for art galleries and small businesses."'),
+        ('<meta property="og:url" content="https://createdbyrigo.com/">', '<meta property="og:url" content="https://createdbyrigo.com/en/">'),
+        ('"jobTitle": "Consultor de IA y automatización"', '"jobTitle": "AI and automation consultant"'),
+        ('"name": "Alicante, España"', '"name": "Alicante, Spain"'),
+        ('"description": "Consultoría de IA y automatización para galerías de arte y pymes: documentar cómo se trabaja, automatizar lo repetitivo y dejar las decisiones en manos de las personas."',
+         '"description": "AI and automation consulting for art galleries and small businesses: document how the work is done, automate the repetitive parts, and leave decisions with people."'),
+        ('"areaServed": ["España", "Latinoamérica"]', '"areaServed": ["Spain", "Latin America", "United States"]'),
+        ('aria-label="Bandada de estorninos sobre un campo, con el cielo de la hora local del visitante"', 'aria-label="A flock of starlings over a field, under the sky of the visitor\'s local time"'),
+        ('aria-label="Secciones"', 'aria-label="Sections"'), ('aria-label="Hora simulada"', 'aria-label="Simulated time"'),
+        ('data-peek="Proyectos"', 'data-peek="Work"'), ('data-peek="Sobre mí"', 'data-peek="About"'), ('data-peek="Ideas"', 'data-peek="Notes"'),
+        ('<a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>', '<a class="lang" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a>'),
+        ("'Pasa por el menú: la bandada dibuja cada apartado.'", "'Hover the menu: the flock draws each section.'"),
+        ("'Ideas: notas, ensayos y bocetos de proyectos.'", "'Notes: essays and project sketches.'"),
+        ("'Proyectos: casos reales, de la cultura a la empresa.'", "'Work: real cases, from culture to business.'"),
+        ("'Sobre mí: quién está en el centro de la bandada.'", "'About: who sits at the center of the flock.'"),
+        ('"automatización de procesos"', '"process automation"'), ('"agentes de IA"', '"AI agents"'),
+        ('"galerías de arte contemporáneo", "curaduría", "comunicación cultural"', '"contemporary art galleries", "curating", "cultural communication"'),
+        ("{if(alt<-6)return'noche';if(alt<6)return ha<0?'amanecer':'atardecer';return ha<0&&alt<20?'mañana':ha>0&&alt<20?'tarde':'día';}",
+         "{if(alt<-6)return'night';if(alt<6)return ha<0?'dawn':'dusk';return ha<0&&alt<20?'morning':ha>0&&alt<20?'afternoon':'day';}"),
+        ("${simHour===null?'Tu hora':'Hora simulada'} ${hh}:${mm} · ${phase(alt,ha)} en ${city}", "${simHour===null?'Your time':'Simulated time'} ${hh}:${mm} · ${phase(alt,ha)} in ${city}"),
+    ],
+    "caso-galeria.html": [
+        ('<html lang="es">', '<html lang="en">'),
+        ("<title>Caso 01 · Una galería que publica cada semana · Created by Rigo</title>", "<title>Case 01 · A gallery that publishes every week · Created by Rigo</title>"),
+        ('content="Caso de estudio: web y contenido de una galería de arte contemporáneo, mantenidos por un sistema de agentes de IA con revisión humana."',
+         'content="Case study: a contemporary art gallery\'s website and content, kept up by a system of AI agents with human review."'),
+        ('<link rel="canonical" href="https://createdbyrigo.com/caso-galeria">', '<link rel="canonical" href="https://createdbyrigo.com/en/gallery-case">'),
+        ('content="es_ES"', 'content="en_US"'),
+        ('content="Caso 01 · Una galería que publica cada semana"', 'content="Case 01 · A gallery that publishes every week"'),
+        ('content="Web y contenido de una galería de arte contemporáneo, mantenidos por agentes de IA con revisión humana."', 'content="A contemporary art gallery\'s website and content, kept up by AI agents with human review."'),
+        ('<meta property="og:url" content="https://createdbyrigo.com/caso-galeria">', '<meta property="og:url" content="https://createdbyrigo.com/en/gallery-case">'),
+        ('<a href="en/gallery-case.html" hreflang="en" lang="en" aria-label="English version">', '<a href="../caso-galeria.html" hreflang="es" lang="es" aria-label="Versión en español">'),
+        ('aria-label="Portada del caso"', 'aria-label="Case cover"'),
+        ("Hola%20Rigo%2C%20vengo%20del%20caso%20de%20la%20galer%C3%ADa", "Hi%20Rigo%2C%20I%20just%20read%20the%20gallery%20case"),
+    ],
+}
+# every page: WhatsApp greeting, and paths one level down
+SHARED_RAW = [(WA_ES, WA_EN), ("url(fonts/", "url(../fonts/"), ("'estornino.png'", "'../estornino.png'"),
+              ("'figura.png'", "'../figura.png'"), ("`campo-${k}", "`../campo-${k}"), ('href="caso-galeria.html"', 'href="gallery-case.html"')]
+OUT = {"index.html": "en/index.html", "caso-galeria.html": "en/gallery-case.html"}
+
+missing = []
+for page, out in OUT.items():
+    s = (ROOT / page).read_text()
+    for a, b in SHARED_RAW:
+        s = s.replace(a, b)
+    for a, b in RAW[page]:
+        if a not in s:
+            missing.append(f"{page}: RAW not found: {a[:70]}")
+        s = s.replace(a, b)
+    table = {**COMMON, **TEXT[page]}
+    head, body = s.split("<body>", 1)
+    parts = re.split(r"(<script>.*?</script>|<style>.*?</style>)", body, flags=re.S)
+    for i in range(0, len(parts), 2):  # only markup, never code
+        def tr(m):
+            t = m[2].strip()
+            if not t:
+                return m[0]
+            if t not in table:
+                missing.append(f"{page}: no translation for: {t[:80]}")
+                return m[0]
+            return m[1] + m[2].replace(t, table[t]) + m[3]
+        parts[i] = re.sub(r"(>)([^<>]+)(<)", tr, parts[i])
+        parts[i] = re.sub(r'(data-t=")([^"]+)(")', tr, parts[i])  # stage titles shown by the pinned panel
+    (ROOT / out).parent.mkdir(exist_ok=True)
+    (ROOT / out).write_text(head + "<body>" + "".join(parts))
+if missing:
+    print("\n".join(missing))
+    sys.exit(1)
+print("en/index.html and en/gallery-case.html written")

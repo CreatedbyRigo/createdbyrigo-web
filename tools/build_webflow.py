@@ -26,8 +26,11 @@ import re, sys, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CDN = "https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@{}/"
-# page file -> (output name, path of that page inside Webflow)
-PAGES = {"index.html": ("app", "/"), "caso-galeria.html": ("caso-galeria", "/caso-galeria")}
+# page file -> (output name, links as written in the file -> paths inside Webflow)
+ES_LINKS = {"index.html": "/", "caso-galeria.html": "/caso-galeria", "en/gallery-case.html": "/en/gallery-case", "en/": "/en"}
+EN_LINKS = {"index.html": "/en", "gallery-case.html": "/en/gallery-case", "../caso-galeria.html": "/caso-galeria", "../": "/"}
+PAGES = {"index.html": ("app", ES_LINKS), "caso-galeria.html": ("caso-galeria", ES_LINKS),
+         "en/index.html": ("en", EN_LINKS), "en/gallery-case.html": ("en-gallery-case", EN_LINKS)}
 ASSETS = ["fonts", "estornino.png", "figura.png", "campo-*.webp", "og.jpg"]
 
 
@@ -36,10 +39,13 @@ def last_commit(*paths):
                           capture_output=True, text=True).stdout.strip() or "main"
 
 
-def relink(text):
-    """Links between pages: index.html#sobre -> /#sobre, caso-galeria.html -> /caso-galeria."""
-    for page, (_, path) in PAGES.items():
-        text = re.sub(rf'(["\'(]){re.escape(page)}(?=[#?"\'])', lambda m: m[1] + path, text)
+def relink(text, links):
+    """Links between pages, e.g. index.html#sobre -> /#sobre, caso-galeria.html -> /caso-galeria.
+    Longest first, so "../caso-galeria.html" is not read as "../"."""
+    for page in sorted(links, key=len, reverse=True):
+        path = links[page]
+        text = re.sub(rf'(href=["\']|["\'(]){re.escape(page)}(?=[#?"\'])',
+                      lambda m: m[1] + path, text)
     return text
 
 
@@ -49,21 +55,22 @@ out = ROOT / "dist"
 out.mkdir(exist_ok=True)
 
 changed, built = [], {}
-for page, (name, _) in PAGES.items():
+for page, (name, links) in PAGES.items():
     src = (ROOT / page).read_text()
     head = src.split("<head>", 1)[1].split("</head>", 1)[0]
     body = src.split("<body>", 1)[1].rsplit("</body>", 1)[0]
     styles = re.findall(r"<style>(.*?)</style>", src, re.S)
     scripts = re.findall(r"<script>(.*?)</script>", body, re.S)
     markup = re.sub(r"<style>.*?</style>|<script>.*?</script>", "", body, flags=re.S)
-    markup = relink(re.sub(r"\n\s*\n+", "\n", markup).strip())
+    markup = relink(re.sub(r"\n\s*\n+", "\n", markup).strip(), links)
     meta = "\n".join(l for l in head.splitlines() if re.match(
         r'\s*<(title|meta name="description|link rel="canonical|meta property|meta name="twitter|script type="application/ld)', l))
 
-    css = "\n".join(s.strip() for s in styles).replace("url(fonts/", f"url({BASE}fonts/")
+    up = "../" if "/" in page else ""  # the English pages sit one folder down
+    css = "\n".join(s.strip() for s in styles).replace(f"url({up}fonts/", f"url({BASE}fonts/")
     js = "\n;\n".join(s.strip() for s in scripts)
-    js = js.replace("'estornino.png'", f"'{BASE}estornino.png'").replace("'figura.png'", f"'{BASE}figura.png'")
-    js = relink(js.replace("`campo-${k}", "`" + BASE + "campo-${k}"))
+    js = js.replace(f"'{up}estornino.png'", f"'{BASE}estornino.png'").replace(f"'{up}figura.png'", f"'{BASE}figura.png'")
+    js = relink(js.replace(f"`{up}campo-${{k}}", "`" + BASE + "campo-${k}"), links)
 
     for ext, text in (("css", css), ("js", js)):
         f = out / f"{name}.{ext}"

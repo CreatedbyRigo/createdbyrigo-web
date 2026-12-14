@@ -22,10 +22,16 @@ Código de la web de [Created by Rigo](https://createdbyrigo.com): automatizaci�
 
 La web final vive en Webflow. Este repositorio guarda las versiones del código; la animación de la portada se cargará en Webflow desde aquí a través de jsDelivr.
 
+## Inglés
+
+`python3 tools/translate_en.py` genera `en/index.html` y `en/gallery-case.html` desde las páginas en español.
+Cada texto visible tiene su traducción en el script; si cambias una frase en español y no su traducción,
+el script se detiene y dice cuál falta, para que nada salga a medio traducir.
+
 ## Webflow
 
-`index.html` es la fuente única. Para Webflow, `python3 tools/build_webflow.py vX.Y` genera `dist/`:
-`app.css`, `app.js` y `embed.html`, que cargan desde jsDelivr la versión etiquetada `vX.Y` del repo.
+`index.html` es la fuente única. Para Webflow, `python3 tools/build_webflow.py` genera `dist/` para las cuatro páginas (ES y EN):
+un `.css`, un `.js`, un `-embed.html` y un `-head.html` por página, que cargan desde jsDelivr un commit fijo del repo.
 El contenido de `dist/embed.html` va en un Code Embed de una página de Webflow (necesita un plan de pago:
-el plan gratuito Starter no admite código personalizado). Cada cambio: editar `index.html`, construir con
-una etiqueta nueva, commit, `git tag vX.Y`, push con etiquetas, y cambiar la etiqueta en el embed.
+el plan gratuito Starter no admite código personalizado). Cada cambio: editar la página, `translate_en.py`, `build_webflow.py`, commit y push, otra vez `build_webflow.py`
+(ahora los embeds apuntan a ese commit), commit y push, y pegar el embed nuevo en Webflow.
