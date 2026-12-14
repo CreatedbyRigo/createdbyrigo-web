@@ -32,7 +32,7 @@ html{scroll-behavior:smooth}
 </head>
 <body>
 <style>
-.hero{position:relative;height:100vh;height:100dvh;min-height:540px;overflow:hidden;background:#1a2133}
+.hero{position:relative;height:97vh;height:97dvh;min-height:520px;overflow:hidden;background:#1a2133}
 #c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;will-change:transform}
 .top{position:fixed;z-index:40;transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding:22px max(5vw,18px);pointer-events:none}
 .mark{display:flex;flex-direction:column;align-items:flex-start;color:var(--ui)}
@@ -125,13 +125,17 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
 .foot a.cta2{display:inline-block;background:#f3f1ec;color:#141414;border-radius:999px;padding:16px 26px;text-decoration:none;font-weight:500}
 .foot p{color:#a8a39a;font-size:14px;margin:14px 0 0}
 /* clip-path reveal into a project */
+.sec[hidden]{display:none}
+.sec::before{content:attr(data-peek) "  \2193";position:absolute;top:5px;left:0;right:0;text-align:center;font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#6b6862}
+.sec.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{transform:translateY(60px)}to{transform:none}}
 .reveal{position:fixed;inset:0;z-index:100;background:#2b3fd6;clip-path:circle(0 at var(--x) var(--y));transition:clip-path .85s cubic-bezier(.7,0,.2,1);display:flex;align-items:center;padding-left:4vw;color:#141414;font:400 clamp(120px,24vw,360px)/.8 'Instrument Serif',Georgia,serif;pointer-events:none}
 .reveal.on{clip-path:circle(150vmax at var(--x) var(--y))}
 @media (max-width:860px){.cases,.notes{grid-template-columns:1fr}.stage{grid-template-columns:1fr;min-height:auto;padding:40px 0}.stage:nth-of-type(even) .photo{order:0}.photo{max-height:56vh}.case{min-height:360px}}
 @media (prefers-reduced-motion:reduce){.year,.photo{transform:none!important}.reveal{transition:none}}
 </style>
 
-<section class="sec" id="proyectos" aria-labelledby="h-proy">
+<section class="sec" data-peek="Proyectos" id="sec-proyectos" data-thread="proyectos" aria-labelledby="h-proy">
   <header><div><span class="kick">Proyectos</span><h2 id="h-proy">Casos que se pueden <em>contar</em>.</h2></div><p class="lede">Cada caso es un universo propio: su problema, su sistema y lo que cambió. Se recorren por etapas.</p></header>
   <div class="cases">
     <a class="case" href="caso-galeria.html" data-color="#2b3fd6" data-word="Web">
@@ -143,7 +147,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
   </div>
 </section>
 
-<section class="sec" id="sobre" aria-labelledby="h-sobre">
+<section class="sec" data-peek="Sobre mí" id="sec-sobre" data-thread="sobre" aria-labelledby="h-sobre">
   <header><div><span class="kick">Sobre mí</span><h2 id="h-sobre">De las letras y las salas<br>a los <em>sistemas</em>.</h2></div></header>
   <div class="stage"><div class="year" aria-hidden="true">Letras</div><div class="photo" data-depth=".22"><span>Foto · primeros años · <span class="tbd">pendiente</span></span></div>
     <div class="text"><span class="kick">01 · Leer despacio</span><h3>Empecé <em>leyendo</em>.</h3><p>Vengo de las letras. De ahí me quedó una costumbre: preguntar qué significa cada palabra antes de usarla.</p><p>Hoy hago lo mismo con los datos de una empresa: antes de automatizar nada, acordamos qué es una venta, un cliente, un pedido.</p></div></div>
@@ -155,7 +159,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
     <div class="text"><span class="kick">04 · Created by Rigo</span><h3>Sistemas diseñados para <em>durar</em>.</h3><p>Hoy diseño sistemas con IA para galerías de arte y pymes. Escucho cómo trabajas, lo documento, automatizo lo repetitivo y dejo lo importante en tus manos.</p><p>Lo que monto tiene que seguir funcionando cuando yo ya no esté mirando.</p></div></div>
 </section>
 
-<section class="sec" id="ideas" aria-labelledby="h-ideas">
+<section class="sec" data-peek="Ideas" id="sec-ideas" data-thread="ideas" aria-labelledby="h-ideas">
   <header><div><span class="kick">Ideas</span><h2 id="h-ideas">El <em>cuaderno</em>.</h2></div><p class="lede">Notas, ensayos y bocetos de proyectos. Una nueva cada dos semanas.</p></header>
   <div class="notes">
     <article class="note"><div><span class="kick">Nota · datos</span><h3>Antes de automatizar, define tus palabras</h3><p>Por qué una IA puede hacer la consulta perfecta y darte la cifra equivocada.</p></div><span class="stamp">Borrador</span></article>
@@ -178,6 +182,9 @@ function onScroll(){const y=scrollY,vh=innerHeight;
   for(const s of stages){const r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;const p=(r.top+r.height/2-vh/2)/vh;
     s.querySelector('.year').style.transform=`translateY(${p*-160}px)`;const ph=s.querySelector('.photo');ph.style.transform=`translateY(${p*ph.dataset.depth*400}px)`;}}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});addEventListener('resize',onScroll);onScroll();
+const secs=[...document.querySelectorAll('.sec[data-thread]')]; // ids differ from the #hash on purpose, so the browser does not jump down on load
+function apply(t){for(const s of secs){const show=!t||s.dataset.thread===t;s.hidden=!show;s.classList.remove('rise');if(show&&t&&!reduce){void s.offsetWidth;s.classList.add('rise');}}onScroll();}
+document.addEventListener('thread',e=>{const t=e.detail;if(scrollY>innerHeight*.3&&!reduce){scrollTo({top:0,behavior:'smooth'});setTimeout(()=>apply(t),550);}else apply(t);});
 // entering a project: the case's colour opens from the click point, then its page loads
 for(const a of document.querySelectorAll('a.case')){a.addEventListener('click',e=>{if(reduce||e.metaKey||e.ctrlKey)return;e.preventDefault();
   const r=document.createElement('div');r.className='reveal';r.style.background=a.dataset.color;r.textContent=a.dataset.word||'';
@@ -470,16 +477,22 @@ function snap(){targets();if(mode!=='libre')for(let i=0;i<N*3;i++)P[i]=T[i];draw
 
 /* ---------- controls ---------- */
 const navB=[...document.querySelectorAll('.nav button')],hint=document.getElementById('hint');
+// threads: choosing a section in the nav keeps the flock in its shape and shows only that section below the hero.
+// Choosing it again (or nothing) shows every section. The page never scrolls by itself: the section only peeks in.
+let thread=null;
+function chooseThread(t){thread=t;const b=navB.find(x=>x.dataset.target===t);pinned=b?b.dataset.m:null;setMode(pinned||idle);
+  for(const x of navB)x.setAttribute('aria-pressed',x.dataset.target===t);
+  history.replaceState(null,'',location.pathname+location.search+(t?'#'+t:''));
+  document.dispatchEvent(new CustomEvent('thread',{detail:t}));}
 let pinned=null;
 const hr=document.getElementById('hour'),nowB=document.getElementById('now');
 function syncSlider(){const d=new Date();hr.value=simHour===null?(d.getHours()+d.getMinutes()/60).toFixed(2):simHour;}
 const HINTS={libre:'Pasa por el menú: la bandada dibuja cada apartado.',cultura:'Ideas: notas, ensayos y bocetos de proyectos.',empresa:'Proyectos: casos reales, de la cultura a la empresa.',anillo:'Pasa por el menú: la bandada dibuja cada apartado.',sobre:'Sobre mí: quién está en el centro de la bandada.'};
-function setMode(m){mode=m;if(!hint)return;for(const b of navB)b.setAttribute('aria-pressed',b.dataset.m===pinned);hint.textContent=HINTS[(m===idle&&!pinned&&!hovering)?'libre':m];if(reduce)snap();}
+function setMode(m){mode=m;if(!hint)return;hint.textContent=HINTS[(m===idle&&!pinned&&!hovering)?'libre':m];if(reduce)snap();}
 for(const b of navB){
   b.addEventListener('pointerenter',()=>{hovering=true;setMode(b.dataset.m);});
   b.addEventListener('focus',()=>setMode(b.dataset.m));
-  b.addEventListener('click',()=>{const to=document.getElementById(b.dataset.target);const atTop=scrollY<innerHeight*.5; // at the hero: the flock draws the section first, then the page scrolls to it
-    pinned=b.dataset.m;setMode(pinned);setTimeout(()=>{to.scrollIntoView({behavior:reduce?'auto':'smooth'});pinned=null;setMode(idle);},atTop&&!reduce?650:0);});
+  b.addEventListener('click',()=>chooseThread(thread===b.dataset.target?null:b.dataset.target));
 }
 document.querySelector('.nav').addEventListener('pointerleave',()=>{hovering=false;setMode(pinned||idle);});
 hr.addEventListener('input',()=>{simHour=parseFloat(hr.value);bake();if(reduce)draw();});
@@ -500,6 +513,7 @@ for(const b of document.querySelectorAll('.seg button'))b.addEventListener('clic
   syncSeg();requestAnimationFrame(measure);if(reduce)draw();});
 syncSeg();document.fonts&&document.fonts.ready.then(measure);
 syncSlider();bake();measure();
+{const h=location.hash.slice(1);if(navB.some(b=>b.dataset.target===h)){chooseThread(h);}} // arriving with #proyectos, #sobre or #ideas: choose it, stay at the hero
 if(reduce){mode='cultura';form=1;snap();}
 else requestAnimationFrame(frame);
 }
