@@ -8,16 +8,27 @@ This script splits it into what a Webflow page can load:
   dist/embed.html  the page markup plus two tags that load app.css and app.js;
                    this is what goes into a Webflow Code Embed (limit 50,000 characters)
 
-Run:  python3 tools/build_webflow.py <git tag or commit>
-The CDN is jsDelivr, which serves any public GitHub repo:
-  https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@<tag>/
-Pin a tag (v0.1, v0.2 ...) so a published page never changes under the visitor's feet.
+Run it twice around a commit:
+  python3 tools/build_webflow.py          # writes app.css and app.js
+  git commit ... && git push
+  python3 tools/build_webflow.py          # writes embed.html pointing at that pushed commit
+The CDN is jsDelivr, which serves any public GitHub repo at a fixed commit:
+  https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@<commit>/
+Pinning commits (not "main") means a published page never changes under the visitor's feet.
+Images and fonts are pinned to the last commit that changed them; app.css and app.js to the last
+commit that changed dist/ (so the second run only rewrites embed.html).
 """
-import re, sys, pathlib
+import re, sys, pathlib, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REF = sys.argv[1] if len(sys.argv) > 1 else "main"
-BASE = REF if REF.startswith("http") else f"https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@{REF}/"  # a full URL is used as is, for local tests
+CDN = "https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@{}/"
+def last_commit(*paths):
+    return subprocess.run(["git", "log", "-1", "--format=%H", "--", *paths], cwd=ROOT,
+                          capture_output=True, text=True).stdout.strip() or "main"
+# a full URL as the first argument is used for both, for local tests
+TEST = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1].startswith("http") else None
+BASE = TEST or CDN.format(last_commit("fonts", "estornino.png", "figura.png", "campo-*.webp"))
+CODE = TEST or CDN.format(last_commit("dist/app.css", "dist/app.js"))
 # where the case pages will live inside Webflow
 LINKS = {"caso-galeria.html": "/caso-galeria"}
 
@@ -40,13 +51,18 @@ js = js.replace("`campo-${k}", "`" + BASE + "campo-${k}")
 for a, b in LINKS.items():
     js = js.replace(a, b)
 
-embed = (f'<link rel="stylesheet" href="{BASE}dist/app.css">\n'
+embed = (f'<link rel="stylesheet" href="{CODE}dist/app.css">\n'
          f'{markup}\n'
-         f'<script src="{BASE}dist/app.js" defer></script>\n')
+         f'<script src="{CODE}dist/app.js" defer></script>\n')
 
 out = ROOT / "dist"
 out.mkdir(exist_ok=True)
-(out / "app.css").write_text(css)
-(out / "app.js").write_text(js)
+changed = False
+for name, text in (("app.css", css), ("app.js", js)):
+    f = out / name
+    if not f.exists() or f.read_text() != text:
+        f.write_text(text); changed = True
+if changed and not TEST:
+    print("app.css / app.js changed: commit and push them, then run this again so embed.html points at that commit")
 (out / "embed.html").write_text(embed)
 print(f"app.css {len(css):,} · app.js {len(js):,} · embed.html {len(embed):,} characters (Webflow limit 50,000)")

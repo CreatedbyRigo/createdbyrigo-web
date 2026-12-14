@@ -1,13 +1,13 @@
-@font-face{font-family:'Josefin Sans';font-weight:200;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/josefin-sans-latin-200-normal.woff2) format('woff2')}
-@font-face{font-family:'Roboto Slab';font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/roboto-slab-latin-800-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/newsreader-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Newsreader;font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/newsreader-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:Fraunces;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Fraunces;font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@v0.1/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-weight:200;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/josefin-sans-latin-200-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Slab';font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/roboto-slab-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/newsreader-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/newsreader-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Fraunces;font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/fraunces-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/inter-latin-500-normal.woff2) format('woff2')}
 /* VOICE: calm studio, one explosive gesture, then silence
    IDEA: a murmuration of starlings over an open field, under the sky the visitor has right now
    PICTURE: the field and its sky at the visitor's local hour; the flock forms a sphere (Cultura) or a travelling cube (Empresa)
