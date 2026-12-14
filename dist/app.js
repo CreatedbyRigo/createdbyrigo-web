@@ -70,7 +70,7 @@ const IMG={};let imgOk=false,HZ=.74;
 function photosFor(alt,ha){const twi=ha<0?'amanecer':'atardecer';
   if(alt<=-10)return['noche','noche',0];if(alt<-3)return['noche',twi,sm((alt+10)/7)];if(alt<3)return[twi,twi,0];return[twi,'dia',sm((alt-3)/9)];}
 function loadPhoto(k,first){if(IMG[k]!==undefined)return;IMG[k]=null;const im=new Image();if(first)im.fetchPriority='high';
-  im.onload=()=>{IMG[k]=im;const [A,B]=photosFor(sky.alt,sky.ha);const ok=!!(IMG[A]&&IMG[B]);if(ok&&!imgOk){imgOk=true;}if(ok){bake();if(reduce)draw();}};im.src=`https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/campo-${k}${SUF}.webp`;}
+  im.onload=()=>{IMG[k]=im;const [A,B]=photosFor(sky.alt,sky.ha);const ok=!!(IMG[A]&&IMG[B]);if(ok&&!imgOk){imgOk=true;}if(ok){bake();if(reduce)draw();}};im.src=`https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@0d610c91059839ac3e882948ef25f082a96a0327/campo-${k}${SUF}.webp`;}
 function loadPhotos(){const {alt,ha}=sunAlt(skyDate());const [A,B]=photosFor(alt,ha);loadPhoto(A,1);loadPhoto(B,1);
   const rest=()=>['dia','amanecer','atardecer','noche'].forEach(k=>loadPhoto(k));
   addEventListener('load',()=>('requestIdleCallback' in window?requestIdleCallback(rest,{timeout:2500}):setTimeout(rest,1200)),{once:true});}
@@ -220,7 +220,7 @@ function figWindow(){return DIR==='campo'&&(location.hash==='#figura'||(sky.ha>0
 /* figure sprites: frames 0-7 stop and look up, 8-15 walk cycle; 64x112 cells, feet on the bottom edge */
 const FSP=new Image(),FT={};let fOk=false;
 FSP.onload=()=>{for(const [k,c] of [['day','#15171b'],['night','#07090d']]){const t=document.createElement('canvas');t.width=FSP.width;t.height=FSP.height;const g=t.getContext('2d');g.drawImage(FSP,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,t.width,t.height);FT[k]=t;}fOk=true;};
-FSP.src='https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/figura.png';
+FSP.src='https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@0d610c91059839ac3e882948ef25f082a96a0327/figura.png';
 function figStep(){
   const dt=1/60;
   if(FIG.st==='off'){if(!FIG.done&&time>6&&figWindow()){FIG.st='in';FIG.x=-40;FIG.t=0;}return;}
@@ -268,7 +268,7 @@ function figDraw(){
 /* ---------- starling sprites: 8 wing-beat frames + 4 banking frames, one 64px cell each ---------- */
 const CELL_PX=64,SPR=new Image(),TINT={};let sprOk=false;
 SPR.onload=()=>{for(const [k,c] of [['dark','#141414'],['light','#ece8df']]){const t=document.createElement('canvas');t.width=SPR.width;t.height=SPR.height;const g=t.getContext('2d');g.drawImage(SPR,0,0);g.globalCompositeOperation='source-in';g.fillStyle=c;g.fillRect(0,0,t.width,t.height);TINT[k]=t;}sprOk=true;};
-SPR.src='https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/estornino.png';
+SPR.src='https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@0d610c91059839ac3e882948ef25f082a96a0327/estornino.png';
 const ANG=new Float32Array(N),TURN=new Float32Array(N);
 function draw(){
   ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(bgc,0,0);figDraw();

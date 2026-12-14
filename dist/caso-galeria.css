@@ -1,7 +1,7 @@
-@font-face{font-family:'Instrument Serif';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@f6dd03d3fdffd5eebe4124dd9d784a526aeb578c/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@0d610c91059839ac3e882948ef25f082a96a0327/fonts/instrument-serif-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@0d610c91059839ac3e882948ef25f082a96a0327/fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@0d610c91059839ac3e882948ef25f082a96a0327/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/CreatedbyRigo/createdbyrigo-web@0d610c91059839ac3e882948ef25f082a96a0327/fonts/inter-latin-500-normal.woff2) format('woff2')}
 /* this case's own universe: ultramarine on paper */
 :root{--paper:#f1efe9;--ink:#111;--acc:#2b3fd6;--soft:#5f5c56;--line:#1111111f}
 *{box-sizing:border-box}
