@@ -76,7 +76,11 @@ TEXT = {
         "En proceso": "In progress", "Boceto · servicio": "Sketch · service",
         "La capa que nadie vende": "The layer nobody sells",
         "Revisar y registrar: lo que hace que un sistema con IA dure.": "Review and record: what makes an AI system last.",
-        "Idea": "Idea", "¿Hablamos de cómo trabajas?": "Shall we talk about how you work?",
+        "Idea": "Idea", "Antes, en la cultura": "Before, in culture", "2024": "2024", "2023": "2023",
+        "Soma": "Soma", "Experiencia inmersiva para la obra de Hugo Rivas": "An immersive experience for Hugo Rivas's work",
+        "Rescatar la habanera": "Rescuing the habanera", "Protocolo de digitalización y archivo digital, Torrevieja": "Digitization protocol and digital archive, Torrevieja",
+        "Bocetos de un autorretrato": "Sketches for a self-portrait", "El proceso creativo de Luis Cornejo, en sala": "Luis Cornejo's creative process, in the gallery",
+        "La hora azul": "La hora azul", "Catálogo razonado de Servando Cabrera Moreno": "Catalogue raisonné of Servando Cabrera Moreno", "¿Hablamos de cómo trabajas?": "Shall we talk about how you work?",
         "La primera conversación es gratis · Created by Rigo": "The first conversation is free · Created by Rigo",
     },
     "caso-galeria.html": {

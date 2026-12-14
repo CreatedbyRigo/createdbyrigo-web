@@ -103,6 +103,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
 .sec h2{font:400 clamp(40px,5vw,76px)/1 'Instrument Serif',Georgia,serif;margin:8px 0 0;letter-spacing:-.01em}
 .sec h2 em{font-style:italic}
 .sec .lede{max-width:44ch;color:#55524c;margin:0}
+.arch{max-width:1180px;margin:64px auto 0}.arch .kick{margin:0 0 10px;font-weight:400}
+.arch ul{list-style:none;margin:0;padding:0;border-top:1px solid #141414}
+.arch a{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid #cfcac0;text-decoration:none;color:inherit}
+.arch span{font-size:13px;color:#6b6862}.arch b{font:400 26px/1.1 'Instrument Serif',Georgia,serif}.arch i{font-style:normal;color:#55524c;font-size:15px}
+.arch a:hover b{font-style:italic}
+@media (max-width:700px){.arch a{grid-template-columns:52px 1fr;gap:4px 12px}.arch i{grid-column:2}}
 .cases{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px}
 .case{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:2px solid #141414;background:#fff;min-height:420px}
 .case .cv{position:relative;flex:1;overflow:hidden;border-bottom:2px solid #141414;display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr 1fr}
@@ -161,6 +167,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
     </a>
     <div class="case soon"><div class="cv">en preparación</div><div class="meta"><small>Caso 02 · Pyme de servicios · Procesos y cobros</small><h3>Lo repetitivo, en silencio</h3></div></div>
     <div class="case you"><h3>¿Tu caso,<br>el siguiente?</h3><a href="https://wa.me/34655140643?text=Hola%20Rigo%2C%20vengo%20de%20tu%20web" target="_blank" rel="noopener">Hablemos por WhatsApp</a></div>
+  </div>
+  <div class="arch">
+    <h3 class="kick">Antes, en la cultura</h3>
+    <ul>
+      <li><a href="https://therigoportfolio.webflow.io/proyectos/soma-una-experiencia-inmersiva-en-los-principios-del-arteterapia-con-hugo-rivas" target="_blank" rel="noopener"><span>2024</span><b>Soma</b><i>Experiencia inmersiva para la obra de Hugo Rivas</i></a></li>
+      <li><a href="https://therigoportfolio.webflow.io/proyectos/rescatar-la-habanera-de-torrevieja-diseno-de-un-protocolo-de-digitalizacion-y-archivo-digital" target="_blank" rel="noopener"><span>2024</span><b>Rescatar la habanera</b><i>Protocolo de digitalización y archivo digital, Torrevieja</i></a></li>
+      <li><a href="https://therigoportfolio.webflow.io/proyectos/bocetos-de-un-autorretrato-visualizando-el-proceso-creativo-de-luis-cornejo" target="_blank" rel="noopener"><span>2023</span><b>Bocetos de un autorretrato</b><i>El proceso creativo de Luis Cornejo, en sala</i></a></li>
+      <li><a href="https://therigoportfolio.webflow.io/proyectos/la-hora-azul-edicion-del-catalogo-razonado-de-la-coleccion-de-servando-cabrera-moreno-en-la-fundacion-los-carbonell-" target="_blank" rel="noopener"><span>2023</span><b>La hora azul</b><i>Catálogo razonado de Servando Cabrera Moreno</i></a></li>
+    </ul>
   </div>
 </section>
 
