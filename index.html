@@ -241,7 +241,14 @@ let birdInk='#151515',birdAlpha=[.42,.92],sky={alt:0};
 function phase(alt,ha){if(alt<-6)return'noche';if(alt<6)return ha<0?'amanecer':'atardecer';return ha<0&&alt<20?'mañana':ha>0&&alt<20?'tarde':'día';}
 const SUF=innerWidth<800?'-movil':'';
 const IMG={};let imgOk=false,HZ=.74;
-for(const k of ['dia','amanecer','atardecer','noche']){const im=new Image();im.onload=()=>{IMG[k]=im;imgOk=Object.keys(IMG).length===4;if(imgOk){bake();if(reduce)draw();}};im.src=`campo-${k}${SUF}.webp`;}
+// the two photos the sky needs right now load first; the other two wait until the page is idle
+function photosFor(alt,ha){const twi=ha<0?'amanecer':'atardecer';
+  if(alt<=-10)return['noche','noche',0];if(alt<-3)return['noche',twi,sm((alt+10)/7)];if(alt<3)return[twi,twi,0];return[twi,'dia',sm((alt-3)/9)];}
+function loadPhoto(k,first){if(IMG[k]!==undefined)return;IMG[k]=null;const im=new Image();if(first)im.fetchPriority='high';
+  im.onload=()=>{IMG[k]=im;const [A,B]=photosFor(sky.alt,sky.ha);const ok=!!(IMG[A]&&IMG[B]);if(ok&&!imgOk){imgOk=true;}if(ok){bake();if(reduce)draw();}};im.src=`campo-${k}${SUF}.webp`;}
+function loadPhotos(){const {alt,ha}=sunAlt(skyDate());const [A,B]=photosFor(alt,ha);loadPhoto(A,1);loadPhoto(B,1);
+  const rest=()=>['dia','amanecer','atardecer','noche'].forEach(k=>loadPhoto(k));
+  addEventListener('load',()=>('requestIdleCallback' in window?requestIdleCallback(rest,{timeout:2500}):setTimeout(rest,1200)),{once:true});}
 const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
 const HORIZON=.593; // horizon line in the photo, as a share of its height
 const RIDGE=[0.5404,0.5415,0.5436,0.5442,0.5446,0.5434,0.5438,0.5438,0.5424,0.5434,0.5448,0.5440,0.5443,0.5439,0.5430,0.5439,0.5463,0.5500,0.5528,0.5542,0.5539,0.5522,0.5515,0.5502,0.5476,0.5465,0.5483,0.5502,0.5515,0.5518,0.5523,0.5541,0.5527,0.5521,0.5551,0.5635,0.5750,0.5752,0.5738,0.5747,0.5725,0.5618,0.5589,0.5579,0.5553,0.5524,0.5494,0.5476,0.5452,0.5415,0.5384,0.5363,0.5349,0.5336,0.5331,0.5340,0.5346,0.5340,0.5345,0.5345,0.5345,0.5345,0.5345,0.5345,0.5345]; // hill ridge across the photo, traced from the dusk image
@@ -269,12 +276,10 @@ function bake(){
   }
   const [top,mid,hor]=palette(alt);let hy=H*.74;
   const night=Math.max(0,Math.min(1,(-alt-4)/8)),day=Math.max(0,Math.min(1,(alt+6)/16));
-  if(imgOk){
+  const [A,B,t]=photosFor(alt,ha);const photo=!!(IMG[A]&&IMG[B]);if(!photo){loadPhoto(A,1);loadPhoto(B,1);}
+  if(photo){
     // four photos of the same field; cross-fade between the two closest to the real sun height
-    const twi=ha<0?'amanecer':'atardecer';let A,B,t;
-    if(alt<=-10){A='noche';B='noche';t=0;}else if(alt<-3){A='noche';B=twi;t=sm((alt+10)/7);}
-    else if(alt<3){A=twi;B=twi;t=0;}else{A=twi;B='dia';t=sm((alt-3)/9);}
-    const im=IMG.dia,s=Math.max(W/im.width,H/im.height),iw=im.width*s,ih=im.height*s,ox=(W-iw)/2,oy=(H-ih)*.55;
+    const im=IMG[A],s=Math.max(W/im.width,H/im.height),iw=im.width*s,ih=im.height*s,ox=(W-iw)/2,oy=(H-ih)*.55;
     bx.globalCompositeOperation='source-over';bx.globalAlpha=1;bx.filter='saturate(.55)';bx.drawImage(IMG[A],ox,oy,iw,ih);
     if(t>0){bx.globalAlpha=t;bx.drawImage(IMG[B],ox,oy,iw,ih);bx.globalAlpha=1;}bx.filter='none';
     hy=oy+HORIZON*ih;IMB={ox,oy,iw,ih};drawSun(alt,ha);
@@ -289,7 +294,7 @@ function bake(){
     const hill=(y0,amp,ph,col)=>{bx.fillStyle=rgb(col);bx.beginPath();bx.moveTo(0,H);for(let x=0;x<=W+20;x+=20){bx.lineTo(x,y0+Math.sin(x/W*Math.PI*2*1.3+ph)*amp+Math.sin(x/W*Math.PI*2*3.1+ph*2)*amp*.35);}bx.lineTo(W,H);bx.closePath();bx.fill();};
     hill(hy-8,10*K,.6,far);hill(hy+18*K,14*K,2.1,mid2);hill(hy+48*K,8*K,4.2,near);
   }
-  if(!imgOk&&night>0){for(const st of STARS){bx.globalAlpha=night*(.3+.6*st[3]);bx.fillStyle='#f4f1e8';bx.beginPath();bx.arc(st[0]*W,st[1]*hy*.92,st[2]*.8,0,7);bx.fill();}bx.globalAlpha=1;}
+  if(!photo&&night>0){for(const st of STARS){bx.globalAlpha=night*(.3+.6*st[3]);bx.fillStyle='#f4f1e8';bx.beginPath();bx.arc(st[0]*W,st[1]*hy*.92,st[2]*.8,0,7);bx.fill();}bx.globalAlpha=1;}
   HZ=hy/H;
   const dark=alt<-6;document.documentElement.dataset.sky='dark'; // edited field: light type always
   birdInk=dark?'#ece8df':'#141414';birdAlpha=dark?[.35,.85]:[.45,.92];
@@ -512,7 +517,7 @@ for(const b of document.querySelectorAll('.seg button'))b.addEventListener('clic
   const q=new URLSearchParams(location.search);q.set('dir',DIR);q.set('letra',FONT);history.replaceState(null,'','?'+q+location.hash);
   syncSeg();requestAnimationFrame(measure);if(reduce)draw();});
 syncSeg();document.fonts&&document.fonts.ready.then(measure);
-syncSlider();bake();measure();
+loadPhotos();syncSlider();bake();measure();
 {const h=location.hash.slice(1);if(navB.some(b=>b.dataset.target===h)){chooseThread(h);}} // arriving with #proyectos, #sobre or #ideas: choose it, stay at the hero
 if(reduce){mode='cultura';form=1;snap();}
 else requestAnimationFrame(frame);

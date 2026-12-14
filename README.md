@@ -21,3 +21,11 @@ Código de la web de [Created by Rigo](https://createdbyrigo.com): automatizaci�
 ## Cómo se publica
 
 La web final vive en Webflow. Este repositorio guarda las versiones del código; la animación de la portada se cargará en Webflow desde aquí a través de jsDelivr.
+
+## Webflow
+
+`index.html` es la fuente única. Para Webflow, `python3 tools/build_webflow.py vX.Y` genera `dist/`:
+`app.css`, `app.js` y `embed.html`, que cargan desde jsDelivr la versión etiquetada `vX.Y` del repo.
+El contenido de `dist/embed.html` va en un Code Embed de una página de Webflow (necesita un plan de pago:
+el plan gratuito Starter no admite código personalizado). Cada cambio: editar `index.html`, construir con
+una etiqueta nueva, commit, `git tag vX.Y`, push con etiquetas, y cambiar la etiqueta en el embed.
