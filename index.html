@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Created by Rigo · Automatización con ojo crítico</title>
 <meta name="description" content="Consultoría de IA y automatización para galerías de arte y pymes. Documento cómo trabajas, automatizo lo repetitivo y dejo lo importante en tus manos. Primera conversación gratis.">
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* start the sky photo for this hour (a rough guess by the clock; the page corrects it if needed) */
+(function(){var h=new Date().getHours(),k=h<7||h>=19?'noche':h<9?'amanecer':h>=17?'atardecer':'dia',l=document.createElement('link');
+l.rel='preload';l.as='image';l.href='campo-'+k+(innerWidth<800?'-movil':'')+'.webp';l.setAttribute('fetchpriority','high');document.head.appendChild(l);})();</script>
 <link rel="canonical" href="https://createdbyrigo.com/">
 <link rel="alternate" hreflang="es" href="https://createdbyrigo.com/">
 <link rel="alternate" hreflang="en" href="https://createdbyrigo.com/en/">
@@ -49,7 +55,7 @@ html{scroll-behavior:smooth}
 <body>
 <style>
 .hero{position:relative;height:97vh;height:97dvh;min-height:520px;overflow:hidden;background:#1a2133}
-#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;will-change:transform}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;will-change:transform;opacity:0;transition:opacity .9s ease}#c.on{opacity:1}
 .top{position:fixed;z-index:40;transition:background .35s,padding .35s,border-color .35s;border-bottom:1px solid transparent;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px;padding:22px max(5vw,18px);pointer-events:none}
 .mark{display:flex;flex-direction:column;align-items:flex-start;color:var(--ui)}
 .mark .cb{display:block;width:104px;height:auto;margin:0 0 -1px 2px;overflow:visible}
@@ -64,8 +70,6 @@ html{scroll-behavior:smooth}
 .cta{pointer-events:auto;font:500 15px/1 Inter,system-ui,sans-serif;color:var(--solid);background:var(--ui);border-radius:999px;padding:15px 24px;text-decoration:none;transition:opacity .2s}
 .cta:hover{opacity:.85}.cta:focus-visible{outline:2px solid var(--ui);outline-offset:3px}
 .free{font-size:14px;color:var(--soft)}
-.navhint{position:absolute;top:76px;right:calc(max(5vw,18px) + 12px);margin:0;font-size:12px;color:var(--soft);pointer-events:none;max-width:340px;text-align:right}
-@media (hover:none),(max-width:700px){.navhint{display:none}}
 .panel{position:absolute;right:max(2vw,10px);bottom:max(2vw,10px);font:12px/1.4 Inter,system-ui,sans-serif;color:var(--ui);background:var(--uibg);border:1px solid color-mix(in srgb,var(--ui) 20%,transparent);border-radius:12px;padding:8px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:min(420px,94vw)}
 .panel summary{cursor:pointer;color:var(--soft)}
 .panel .row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}.panel .row>span{width:62px;color:var(--soft)}
@@ -74,7 +78,6 @@ html{scroll-behavior:smooth}
 .panel input{width:150px;accent-color:currentColor}.panel .when{margin:8px 0 0;color:var(--soft)}
 @media (max-width:700px){.panel{top:150px;bottom:auto}}
 .mark .rg{font:800 46px/.95 'Roboto Slab',Georgia,serif;white-space:nowrap}
-.mark .rg svg{width:.56em;height:.56em;margin-left:.03em}
 .nav{display:flex;gap:4px;pointer-events:auto}
 .nav button{font:500 15px/1 Inter,system-ui,sans-serif;color:var(--ui);background:transparent;border:0;border-bottom:1.5px solid transparent;min-height:44px;padding:0 12px;cursor:pointer;transition:border-color .2s}
 .nav button:hover,.nav button[aria-pressed=true]{border-bottom-color:currentColor}
@@ -83,8 +86,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
 </style>
 <main class="hero">
   <canvas id="c" aria-label="Bandada de estorninos sobre un campo, con el cielo de la hora local del visitante"></canvas>
-  <div class="top"><span class="mark" role="img" aria-label="Created by Rigo"><svg class="cb" aria-hidden="true" focusable="false" viewBox="0 -1172 4605 1356"><path transform="scale(1,-1)" d="M383 37Q356 17 324 5Q291 -7 255 -7Q197 -7 152 20Q106 46 80 90Q53 135 53 192Q53 249 80 294Q107 340 152 366Q198 393 252 393Q291 393 324 381Q358 369 383 348L365 325Q343 343 314 354Q286 365 254 365Q207 365 169 342Q131 319 108 280Q86 240 86 192Q86 145 108 106Q131 67 170 44Q209 21 256 21Q287 21 314 31Q342 41 364 58Z M565 384 568 287Q580 317 604 340Q631 365 665 379Q699 393 734 393L732 362Q688 361 651 342Q614 322 592 288Q571 255 571 213V0H538V384Z M1052 -7Q994 -7 948 20Q903 46 876 92Q850 137 850 193Q850 249 877 295Q904 341 950 368Q996 395 1052 395Q1119 395 1164 356Q1210 318 1231 258L896 125Q899 117 904 110Q925 70 963 46Q1001 22 1052 22Q1086 22 1116 34Q1147 47 1170 67L1189 44Q1161 21 1126 7Q1090 -7 1052 -7ZM887 150 1190 270Q1172 308 1139 336Q1102 367 1050 367Q1003 367 965 344Q927 321 904 282Q882 242 882 194Q882 171 887 150Z M1544 -7Q1489 -7 1444 19Q1400 45 1374 90Q1347 134 1347 192Q1347 256 1374 302Q1402 347 1448 370Q1494 394 1552 394Q1607 394 1655 362Q1698 333 1720 288L1725 384H1753V0H1720V95Q1712 80 1701 66Q1683 45 1658 28Q1634 12 1605 2Q1576 -7 1544 -7ZM1550 21Q1596 21 1634 42Q1672 62 1695 98Q1718 133 1720 180V228Q1712 267 1688 298Q1663 329 1627 348Q1591 366 1549 366Q1503 366 1464 345Q1425 324 1402 285Q1380 246 1380 194Q1380 146 1403 107Q1426 68 1464 44Q1503 21 1550 21Z M1995 553H2028V378H2152V351H2028V0H1995V351H1909V378H1995Z M2453 -7Q2395 -7 2350 20Q2304 46 2278 92Q2251 137 2251 193Q2251 249 2278 295Q2305 341 2351 368Q2397 395 2453 395Q2520 395 2566 356Q2611 318 2632 258L2297 125Q2300 117 2305 110Q2326 70 2364 46Q2402 22 2453 22Q2487 22 2518 34Q2548 47 2571 67L2590 44Q2562 21 2526 7Q2491 -7 2453 -7ZM2288 150 2591 270Q2573 308 2540 336Q2503 367 2451 367Q2404 367 2366 344Q2328 321 2306 282Q2283 242 2283 194Q2283 171 2288 150Z M2944 -7Q2890 -7 2845 20Q2800 46 2774 92Q2748 137 2748 194Q2748 255 2774 300Q2801 345 2846 370Q2892 394 2947 394Q3005 394 3056 362Q3101 333 3123 290V1172H3156V0H3122V94Q3099 52 3056 25Q3006 -7 2944 -7ZM2951 22Q2998 22 3036 43Q3075 64 3098 100Q3121 137 3122 183V224Q3115 264 3090 296Q3066 328 3030 348Q2993 367 2951 367Q2903 367 2864 345Q2826 323 2804 284Q2781 245 2781 194Q2781 147 2804 108Q2827 68 2866 45Q2904 22 2951 22Z M3891 -7Q3830 -7 3781 27Q3738 55 3716 96V0H3683V1172H3716V292Q3738 337 3784 364Q3834 394 3894 394Q3949 394 3994 368Q4038 342 4064 296Q4091 251 4091 194Q4091 129 4064 84Q4036 39 3990 16Q3945 -7 3891 -7ZM3887 22Q3939 22 3978 44Q4016 66 4036 105Q4057 144 4057 194Q4057 241 4036 280Q4015 319 3976 343Q3938 367 3887 367Q3843 367 3807 348Q3771 330 3747 298Q3723 267 3716 227V174Q3718 134 3741 100Q3764 65 3802 44Q3840 22 3887 22Z M4291 -184 4372 0 4194 384H4231L4389 40L4540 384H4574L4327 -184Z" fill="currentColor"/></svg><span class="rg" aria-hidden="true">Rig<svg id="ring" viewBox="0 0 100 100"></svg></span></span><nav class="nav" aria-label="Secciones"><button type="button" data-m="empresa" data-target="proyectos" aria-pressed="false">Proyectos</button><button type="button" data-m="sobre" data-target="sobre" aria-pressed="false">Sobre mí</button><button type="button" data-m="cultura" data-target="ideas" aria-pressed="false">Ideas</button><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></nav></div>
-  <p class="navhint" id="hint">Pasa por el menú: la bandada dibuja cada apartado.</p>
+  <div class="top"><span class="mark" role="img" aria-label="Created by Rigo"><svg class="cb" aria-hidden="true" focusable="false" viewBox="0 -1172 4605 1356"><path transform="scale(1,-1)" d="M383 37Q356 17 324 5Q291 -7 255 -7Q197 -7 152 20Q106 46 80 90Q53 135 53 192Q53 249 80 294Q107 340 152 366Q198 393 252 393Q291 393 324 381Q358 369 383 348L365 325Q343 343 314 354Q286 365 254 365Q207 365 169 342Q131 319 108 280Q86 240 86 192Q86 145 108 106Q131 67 170 44Q209 21 256 21Q287 21 314 31Q342 41 364 58Z M565 384 568 287Q580 317 604 340Q631 365 665 379Q699 393 734 393L732 362Q688 361 651 342Q614 322 592 288Q571 255 571 213V0H538V384Z M1052 -7Q994 -7 948 20Q903 46 876 92Q850 137 850 193Q850 249 877 295Q904 341 950 368Q996 395 1052 395Q1119 395 1164 356Q1210 318 1231 258L896 125Q899 117 904 110Q925 70 963 46Q1001 22 1052 22Q1086 22 1116 34Q1147 47 1170 67L1189 44Q1161 21 1126 7Q1090 -7 1052 -7ZM887 150 1190 270Q1172 308 1139 336Q1102 367 1050 367Q1003 367 965 344Q927 321 904 282Q882 242 882 194Q882 171 887 150Z M1544 -7Q1489 -7 1444 19Q1400 45 1374 90Q1347 134 1347 192Q1347 256 1374 302Q1402 347 1448 370Q1494 394 1552 394Q1607 394 1655 362Q1698 333 1720 288L1725 384H1753V0H1720V95Q1712 80 1701 66Q1683 45 1658 28Q1634 12 1605 2Q1576 -7 1544 -7ZM1550 21Q1596 21 1634 42Q1672 62 1695 98Q1718 133 1720 180V228Q1712 267 1688 298Q1663 329 1627 348Q1591 366 1549 366Q1503 366 1464 345Q1425 324 1402 285Q1380 246 1380 194Q1380 146 1403 107Q1426 68 1464 44Q1503 21 1550 21Z M1995 553H2028V378H2152V351H2028V0H1995V351H1909V378H1995Z M2453 -7Q2395 -7 2350 20Q2304 46 2278 92Q2251 137 2251 193Q2251 249 2278 295Q2305 341 2351 368Q2397 395 2453 395Q2520 395 2566 356Q2611 318 2632 258L2297 125Q2300 117 2305 110Q2326 70 2364 46Q2402 22 2453 22Q2487 22 2518 34Q2548 47 2571 67L2590 44Q2562 21 2526 7Q2491 -7 2453 -7ZM2288 150 2591 270Q2573 308 2540 336Q2503 367 2451 367Q2404 367 2366 344Q2328 321 2306 282Q2283 242 2283 194Q2283 171 2288 150Z M2944 -7Q2890 -7 2845 20Q2800 46 2774 92Q2748 137 2748 194Q2748 255 2774 300Q2801 345 2846 370Q2892 394 2947 394Q3005 394 3056 362Q3101 333 3123 290V1172H3156V0H3122V94Q3099 52 3056 25Q3006 -7 2944 -7ZM2951 22Q2998 22 3036 43Q3075 64 3098 100Q3121 137 3122 183V224Q3115 264 3090 296Q3066 328 3030 348Q2993 367 2951 367Q2903 367 2864 345Q2826 323 2804 284Q2781 245 2781 194Q2781 147 2804 108Q2827 68 2866 45Q2904 22 2951 22Z M3891 -7Q3830 -7 3781 27Q3738 55 3716 96V0H3683V1172H3716V292Q3738 337 3784 364Q3834 394 3894 394Q3949 394 3994 368Q4038 342 4064 296Q4091 251 4091 194Q4091 129 4064 84Q4036 39 3990 16Q3945 -7 3891 -7ZM3887 22Q3939 22 3978 44Q4016 66 4036 105Q4057 144 4057 194Q4057 241 4036 280Q4015 319 3976 343Q3938 367 3887 367Q3843 367 3807 348Q3771 330 3747 298Q3723 267 3716 227V174Q3718 134 3741 100Q3764 65 3802 44Q3840 22 3887 22Z M4291 -184 4372 0 4194 384H4231L4389 40L4540 384H4574L4327 -184Z" fill="currentColor"/></svg><span class="rg" aria-hidden="true">Rigo</span></span><nav class="nav" aria-label="Secciones"><button type="button" data-m="empresa" data-target="proyectos" aria-pressed="false">Proyectos</button><button type="button" data-m="sobre" data-target="sobre" aria-pressed="false">Sobre mí</button><button type="button" data-m="cultura" data-target="ideas" aria-pressed="false">Ideas</button><a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a></nav></div>
   <div class="claim"><h1><span class="c1">Automatización<br> con ojo crítico.</span> <span class="c2">Sistemas diseñados para durar.</span></h1><p class="sub">Consultoría de IA para galerías de arte y empresas.</p><div class="act"><a class="cta" href="https://wa.me/34655140643?text=Hola%20Rigo%2C%20vengo%20de%20tu%20web" target="_blank" rel="noopener">Hablemos por WhatsApp</a><span class="free">La primera conversación es gratis</span></div></div>
   <details class="panel" id="panel"><summary>Panel de prueba (se quita al publicar)</summary>
     <div class="row"><span>Dirección</span><div class="seg" data-k="dir"><button type="button" data-v="sala">Sala</button><button type="button" data-v="campo">Campo editado</button></div></div>
@@ -231,9 +233,6 @@ for(const a of document.querySelectorAll('a.case')){a.addEventListener('click',e
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 const bgc=document.createElement('canvas'),bx=bgc.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-{const NS='http://www.w3.org/2000/svg',ring=document.getElementById('ring');let k=0;
- for(const [r,n,w,len] of [[40,16,7.5,12],[27,10,7.5,11]])for(let i=0;i<n;i++){k++;const j=Math.sin(k*12.9898)*43758.5453,q=j-Math.floor(j),t=i/n*Math.PI*2+q*.15,rr=r+(q-.5)*5,cx=50+rr*Math.cos(t),cy=50+rr*Math.sin(t),a=t+Math.PI/2+(q-.5)*.7,dx=Math.cos(a)*len/2,dy=Math.sin(a)*len/2;
-  const l=document.createElementNS(NS,'line');l.setAttribute('x1',cx-dx);l.setAttribute('y1',cy-dy);l.setAttribute('x2',cx+dx);l.setAttribute('y2',cy+dy);l.setAttribute('stroke','currentColor');l.setAttribute('stroke-width',w);l.setAttribute('stroke-linecap','round');ring.appendChild(l);}}
 let W=0,H=0,K=1,DPR=1;
 function size(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=bgc.width=Math.round(W*DPR);cv.height=bgc.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);bx.setTransform(DPR,0,0,DPR,0,0);K=Math.min(W,H)/680;}
 size();
@@ -309,7 +308,7 @@ function bake(){
   const [top,mid,hor]=palette(alt);let hy=H*.74;
   const night=Math.max(0,Math.min(1,(-alt-4)/8)),day=Math.max(0,Math.min(1,(alt+6)/16));
   const [A,B,t]=photosFor(alt,ha);const photo=!!(IMG[A]&&IMG[B]);if(!photo){loadPhoto(A,1);loadPhoto(B,1);}
-  if(photo){
+  if(photo){cv.classList.add('on');
     // four photos of the same field; cross-fade between the two closest to the real sun height
     const im=IMG[A],s=Math.max(W/im.width,H/im.height),iw=im.width*s,ih=im.height*s,ox=(W-iw)/2,oy=(H-ih)*.55;
     bx.globalCompositeOperation='source-over';bx.globalAlpha=1;bx.filter='saturate(.55)';bx.drawImage(IMG[A],ox,oy,iw,ih);
@@ -339,7 +338,7 @@ function whenText(d,alt,ha){
 }
 
 /* ---------- the flock ---------- */
-const N=W<700?1100:2600;let NA=N; // NA: birds actually flying; drops by itself if the device can't keep up
+const N=W<700?800:2600;let NA=N; // NA: birds actually flying; drops by itself if the device can't keep up
 const P=new Float32Array(N*3),V=new Float32Array(N*3),T=new Float32Array(N*3);
 const SPH=new Float32Array(N*3),CUB=new Float32Array(N*3),TOR=new Float32Array(N*3);
 const S=new Float32Array(N),SX=new Float32Array(N),SY=new Float32Array(N);
@@ -524,8 +523,7 @@ function chooseThread(t){thread=t;const b=navB.find(x=>x.dataset.target===t);pin
 let pinned=null;
 const hr=document.getElementById('hour'),nowB=document.getElementById('now');
 function syncSlider(){const d=new Date();hr.value=simHour===null?(d.getHours()+d.getMinutes()/60).toFixed(2):simHour;}
-const HINTS={libre:'Pasa por el menú: la bandada dibuja cada apartado.',cultura:'Ideas: notas, ensayos y bocetos de proyectos.',empresa:'Proyectos: casos reales, de la cultura a la empresa.',anillo:'Pasa por el menú: la bandada dibuja cada apartado.',sobre:'Sobre mí: quién está en el centro de la bandada.'};
-function setMode(m){mode=m;if(!hint)return;hint.textContent=HINTS[(m===idle&&!pinned&&!hovering)?'libre':m];if(reduce)snap();}
+function setMode(m){mode=m;if(reduce)snap();}
 for(const b of navB){
   b.addEventListener('pointerenter',()=>{hovering=true;setMode(b.dataset.m);});
   b.addEventListener('focus',()=>setMode(b.dataset.m));
@@ -549,7 +547,7 @@ for(const b of document.querySelectorAll('.seg button'))b.addEventListener('clic
   const q=new URLSearchParams(location.search);q.set('dir',DIR);q.set('letra',FONT);history.replaceState(null,'','?'+q+location.hash);
   syncSeg();requestAnimationFrame(measure);if(reduce)draw();});
 syncSeg();document.fonts&&document.fonts.ready.then(measure);
-loadPhotos();syncSlider();bake();measure();
+loadPhotos();syncSlider();bake();measure();setTimeout(()=>cv.classList.add('on'),1600); // without the photo, show the flock anyway
 {const h=location.hash.slice(1);if(navB.some(b=>b.dataset.target===h)){chooseThread(h);}} // arriving with #proyectos, #sobre or #ideas: choose it, stay at the hero
 if(reduce){mode='cultura';form=1;snap();}
 else requestAnimationFrame(frame);

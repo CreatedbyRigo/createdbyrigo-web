@@ -17,12 +17,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 COMMON = {
     "Proyectos": "Work", "Sobre mí": "About", "Ideas": "Notes",
     "Hablemos por WhatsApp": "Let's talk on WhatsApp",
-    "Web": "Web", "Rig": "Rig", "ES": "ES", "Instrument Serif": "Instrument Serif", "Newsreader": "Newsreader", "Fraunces": "Fraunces",
+    "Web": "Web", "Rigo": "Rigo", "ES": "ES", "Instrument Serif": "Instrument Serif", "Newsreader": "Newsreader", "Fraunces": "Fraunces",
 }
 
 TEXT = {
     "index.html": {
-        "Pasa por el menú: la bandada dibuja cada apartado.": "Hover the menu: the flock draws each section.",
         "Automatización": "Automation", "con ojo crítico.": "with a critical eye.",
         "Sistemas diseñados para durar.": "Systems built to last.",
         "Consultoría de IA para galerías de arte y empresas.": "AI consulting for art galleries and businesses.",
@@ -187,10 +186,6 @@ RAW = {
         ('aria-label="Secciones"', 'aria-label="Sections"'), ('aria-label="Hora simulada"', 'aria-label="Simulated time"'),
         ('data-peek="Proyectos"', 'data-peek="Work"'), ('data-peek="Sobre mí"', 'data-peek="About"'), ('data-peek="Ideas"', 'data-peek="Notes"'),
         ('<a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>', '<a class="lang" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a>'),
-        ("'Pasa por el menú: la bandada dibuja cada apartado.'", "'Hover the menu: the flock draws each section.'"),
-        ("'Ideas: notas, ensayos y bocetos de proyectos.'", "'Notes: essays and project sketches.'"),
-        ("'Proyectos: casos reales, de la cultura a la empresa.'", "'Work: real cases, from culture to business.'"),
-        ("'Sobre mí: quién está en el centro de la bandada.'", "'About: who sits at the center of the flock.'"),
         ('"automatización de procesos"', '"process automation"'), ('"agentes de IA"', '"AI agents"'),
         ('"galerías de arte contemporáneo", "curaduría", "comunicación cultural"', '"contemporary art galleries", "curating", "cultural communication"'),
         ("{if(alt<-6)return'noche';if(alt<6)return ha<0?'amanecer':'atardecer';return ha<0&&alt<20?'mañana':ha>0&&alt<20?'tarde':'día';}",
@@ -214,7 +209,7 @@ RAW = {
 }
 # every page: WhatsApp greeting, and paths one level down
 SHARED_RAW = [(WA_ES, WA_EN), ("url(fonts/", "url(../fonts/"), ("'estornino.png'", "'../estornino.png'"),
-              ("'figura.png'", "'../figura.png'"), ("`campo-${k}", "`../campo-${k}"), ('href="caso-galeria.html"', 'href="gallery-case.html"')]
+              ("'figura.png'", "'../figura.png'"), ('href="fonts/', 'href="../fonts/'), ("l.href='campo-'", "l.href='../campo-'"), ("`campo-${k}", "`../campo-${k}"), ('href="caso-galeria.html"', 'href="gallery-case.html"')]
 OUT = {"index.html": "en/index.html", "caso-galeria.html": "en/gallery-case.html"}
 
 missing = []
