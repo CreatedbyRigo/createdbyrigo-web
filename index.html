@@ -115,7 +115,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
 .case{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:2px solid #141414;background:#fff;min-height:420px}
 .case .cv{position:relative;flex:1;overflow:hidden;border-bottom:2px solid #141414}
 .case .cv.room span{position:absolute;inset:0;background:linear-gradient(#2a2927,#2a2927) 20% 38%/13% 30% no-repeat,linear-gradient(#b8ab97,#b8ab97) 48% 34%/19% 38% no-repeat,linear-gradient(#77736b,#77736b) 75% 40%/8% 22% no-repeat,linear-gradient(to bottom,#ebe8e2 0 76%,#d7d1c6 76% 100%);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.case:hover .cv.room span{transform:scale(1.04)}
+.case .cv.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.case:hover .cv.room span,.case:hover .cv.room img{transform:scale(1.04)}
 .case .meta{padding:14px 16px 16px}
 .case .meta small{font-size:12px;color:#6b6862}
 .case h3{font:400 28px/1.1 'Instrument Serif',Georgia,serif;margin:6px 0 0}
@@ -161,7 +162,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
   <header><div><span class="kick">Proyectos</span><h2 id="h-proy">Casos que se pueden <em>contar</em>.</h2></div><p class="lede">Cada caso es un universo propio: su problema, su sistema y lo que cambió. Se recorren por etapas.</p></header>
   <div class="cases">
     <a class="case" href="caso-galeria.html" data-color="#f5f3ef" data-word="Web">
-      <div class="cv room" aria-hidden="true"><span></span></div>
+      <div class="cv room" aria-hidden="true"><span></span><img src="caso-sala-movil.webp" alt="" loading="lazy"></div>
       <div class="meta"><small>Caso 01 · Galería de arte · Web, contenido y redes</small><h3>Una galería que publica cada semana</h3><span class="go">Ver el caso</span></div>
     </a>
     <div class="case soon"><div class="cv">en preparación</div><div class="meta"><small>Caso 02 · Pyme de servicios · Procesos y cobros</small><h3>Lo repetitivo, en silencio</h3></div></div>

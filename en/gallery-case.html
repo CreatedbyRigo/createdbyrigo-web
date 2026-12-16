@@ -37,19 +37,20 @@ a{color:inherit}
 .cover .label{display:flex;gap:56px;justify-content:flex-end;margin:22px 0 0;font-size:13px;line-height:1.5}
 .cover .label dt{color:var(--soft);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.cover .label dd{margin:0}
 /* a view of the room: drawn placeholder until the real photo arrives */
-.room{margin:0;aspect-ratio:21/9}
+.room{margin:0;aspect-ratio:21/9;overflow:visible}
 .room .art{position:absolute;inset:0;background:
   linear-gradient(#2a2927,#2a2927) 20% 38%/13% 30% no-repeat,
   linear-gradient(#b8ab97,#b8ab97) 48% 34%/19% 38% no-repeat,
   linear-gradient(#77736b,#77736b) 75% 40%/8% 22% no-repeat,
   linear-gradient(to bottom,var(--wall) 0 78%,#d7d1c6 78% 100%);transform:scale(1.06);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
-.room figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--soft);z-index:1}
+.room .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.room{margin-bottom:34px}.room figcaption{position:absolute;left:0;top:100%;margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);z-index:1}
 .room.tall{aspect-ratio:16/9}
 /* the blind: a grid of slats the colour of the wall; columns open left to right, the slats in each column in random order */
 .blind{position:relative;overflow:hidden}
 .blind .slats{position:absolute;inset:-1px;display:grid;pointer-events:none;z-index:2}
 .blind .slats i{background:var(--paper);outline:1px solid var(--paper);transform-origin:50% 0;transition:transform .95s cubic-bezier(.7,0,.2,1)}
-.blind.open .slats i{transform:scaleY(0)}
+.blind.open .slats i{transform:scaleY(0);outline-color:transparent}
 .blind.open .art{transform:none}
 .plate{margin:110px 0 130px}
 @media (prefers-reduced-motion:reduce){.blind .slats{display:none}.room .art{transform:none}}
@@ -106,7 +107,7 @@ a{color:inherit}
 <section class="cover" aria-label="Case cover">
   <p class="kicker">Case 01 · Contemporary art gallery · Central America</p>
   <h1>A gallery that publishes every week without anyone running out of time for the art.</h1>
-  <figure class="room blind" data-cols="10" data-rows="6"><div class="art"></div><figcaption>Gallery view · to come</figcaption></figure>
+  <figure class="room blind" data-cols="10" data-rows="6"><div class="art"><img src="../caso-sala.webp" srcset="../caso-sala-movil.webp 1200w, ../caso-sala.webp 2400w" sizes="(max-width:860px) 100vw, 1320px" alt="Wide view of the gallery: paintings on white walls, a black pillar in the middle and a grey floor" fetchpriority="high"></div><figcaption>Gallery view</figcaption></figure>
   <dl class="label"><div><dt>Project</dt><dd>Website + content + social</dd></div><div><dt>Years</dt><dd>2025–2026</dd></div><div><dt>Route</dt><dd>Six stages ↓</dd></div></dl>
 </section>
 
@@ -119,7 +120,7 @@ a{color:inherit}
     <div><small>Result</small><p class="big">2–3 posts a week with <span class="tbd">X</span> hours of human work.</p></div>
   </div>
   <p class="note">Estimated figures: there was no earlier website to compare against. The gallery stays anonymous by project decision.</p>
-  <figure class="room tall blind plate" data-cols="8" data-rows="5"><div class="art"></div><figcaption>Opening night · photo to come</figcaption></figure>
+  <figure class="room tall blind plate" data-cols="8" data-rows="5"><div class="art"><img src="../caso-inauguracion.webp" srcset="../caso-inauguracion-movil.webp 1000w, ../caso-inauguracion.webp 2000w" sizes="(max-width:860px) 100vw, 1180px" alt="A visitor, seen from behind, looks at a red and white abstract painting" loading="lazy"></div><figcaption>Opening night</figcaption></figure>
 
   <div class="stages">
     <aside class="pin" aria-hidden="true">
@@ -201,7 +202,7 @@ a{color:inherit}
   history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>e.classList.add('out'),160);setTimeout(()=>e.remove(),1100);})();
 // blinds: each view of the room opens when it comes into view
 {const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const bo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('open');bo.unobserve(e.target);}},{threshold:.3});
+ const bo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const f=e.target;f.classList.add('open');bo.unobserve(f);setTimeout(()=>f.querySelector('.slats')?.remove(),2400);}},{threshold:.3});
  for(const f of document.querySelectorAll('.blind')){if(reduce){f.classList.add('open');continue;}
   const c=+f.dataset.cols||8,r=+f.dataset.rows||5,g=document.createElement('div');g.className='slats';g.setAttribute('aria-hidden','true');
   g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.style.gridTemplateRows=`repeat(${r},1fr)`;

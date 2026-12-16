@@ -83,7 +83,7 @@ TEXT = {
     },
     "caso-galeria.html": {
         "← Created by Rigo": "← Created by Rigo", "Caso 01": "Case 01", "Caso 01 · Galería de arte contemporáneo · Centroamérica": "Case 01 · Contemporary art gallery · Central America",
-        "Foto de sala · pendiente": "Gallery view · to come", "Foto de inauguración · pendiente": "Opening night · photo to come",
+        "Vista de sala": "Gallery view", "Noche de inauguración": "Opening night",
         "Proyecto": "Project", "Años": "Years", "Recorrido": "Route", "Seis etapas ↓": "Six stages ↓",
         "Galería de arte contemporáneo · Centroamérica": "Contemporary art gallery · Central America",
         "Web + contenido + redes": "Website + content + social", "2025–2026": "2025–2026",
@@ -208,12 +208,14 @@ RAW = {
         ('aria-label="Portada del caso"', 'aria-label="Case cover"'),
         ('<a href="index.html">← Created by Rigo</a>', '<a href="index.html">← Created by Rigo</a>'),
         ("content:'← Inicio'", "content:'← Home'"),
+        ('alt="Vista general de la sala: pinturas en paredes blancas, un pilar negro en el centro y suelo gris"', 'alt="Wide view of the gallery: paintings on white walls, a black pillar in the middle and a grey floor"'),
+        ('alt="Un visitante, de espaldas, mira una pintura abstracta roja y blanca en la sala"', 'alt="A visitor, seen from behind, looks at a red and white abstract painting"'),
         ("Hola%20Rigo%2C%20vengo%20del%20caso%20de%20la%20galer%C3%ADa", "Hi%20Rigo%2C%20I%20just%20read%20the%20gallery%20case"),
     ],
 }
 # every page: WhatsApp greeting, and paths one level down
 SHARED_RAW = [(WA_ES, WA_EN), ("url(fonts/", "url(../fonts/"), ("'estornino.png'", "'../estornino.png'"),
-              ("'figura.png'", "'../figura.png'"), ('href="fonts/', 'href="../fonts/'), ("l.href='campo-'", "l.href='../campo-'"), ("`campo-${k}", "`../campo-${k}"), ('href="caso-galeria.html"', 'href="gallery-case.html"')]
+              ("'figura.png'", "'../figura.png'"), ('src="caso-', 'src="../caso-'), ('srcset="caso-', 'srcset="../caso-'), (', caso-', ', ../caso-'), ('href="fonts/', 'href="../fonts/'), ("l.href='campo-'", "l.href='../campo-'"), ("`campo-${k}", "`../campo-${k}"), ('href="caso-galeria.html"', 'href="gallery-case.html"')]
 OUT = {"index.html": "en/index.html", "caso-galeria.html": "en/gallery-case.html"}
 
 missing = []
