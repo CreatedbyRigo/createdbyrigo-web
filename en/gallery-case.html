@@ -21,31 +21,42 @@
 @font-face{font-family:'Instrument Serif';font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/instrument-serif-latin-400-italic.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(../fonts/inter-latin-500-normal.woff2) format('woff2')}
-/* this case's own universe: ultramarine on paper */
-:root{--paper:#f1efe9;--ink:#111;--acc:#2b3fd6;--soft:#5f5c56;--line:#1111111f}
+/* this case's own universe: a gallery wall. Warm white, ink, hairlines, and room for the work to breathe */
+:root{--paper:#f5f3ef;--ink:#1a1a1a;--acc:#1a1a1a;--soft:#6f6b64;--line:#1a1a1a1f;--wall:#ebe8e2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 max(4vw,16px);background:var(--paper);border-bottom:2px solid var(--ink);font-size:14px}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 max(4vw,16px);background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.02em}
 .bar a{text-decoration:none}.bar nav{display:flex;gap:22px}
 .tbd{background:#ffe680;color:#111;padding:0 .25em;border-radius:3px;font-size:.92em}
-/* cover: editorial brutalism, built in layers */
-.cover{position:relative;height:calc(100vh - 56px);margin-top:56px;min-height:600px;display:grid;grid-template-columns:1.25fr 1fr .8fr;grid-template-rows:1.1fr .9fr 1fr;border-bottom:2px solid var(--ink);overflow:hidden}
-.cover>div{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
-.cover .ph{background:radial-gradient(ellipse at 30% 40%,#d8d4cc 0 22%,transparent 23%),linear-gradient(90deg,transparent 64%,#bdb7ad 64% 66%,transparent 66%),linear-gradient(#e8e4dc,#8d877d);filter:grayscale(1) contrast(1.1)}
-.cover .ph::after{content:"Foto de sala · pendiente";position:absolute;left:10px;bottom:8px;font-size:11px;color:#111;opacity:.6}
-.cover .inv{filter:grayscale(1) invert(1) contrast(1.1)}
-.cover .ty{position:absolute;left:-.04em;top:16%;z-index:3;font:400 clamp(120px,24vw,360px)/.8 'Instrument Serif',Georgia,serif;letter-spacing:-.03em;pointer-events:none}
-.cover .co{position:absolute;inset:0;background:var(--acc);mix-blend-mode:multiply;opacity:.78;z-index:2;pointer-events:none;clip-path:polygon(44% 0,100% 0,100% 64%,44% 64%)}
-.cover .info{padding:16px 18px;font-size:13px;line-height:1.4;display:flex;flex-direction:column;justify-content:space-between;z-index:4;background:var(--paper)}
-.cover .info b{font-weight:500}
-.cover h1{font:400 clamp(28px,3vw,44px)/1.05 'Instrument Serif',Georgia,serif;margin:0}
-.cover .scrollcue{font-size:12px;color:var(--soft)}
+/* cover: a caption, the title, and one large view of the room that opens like a blind */
+.cover{margin-top:56px;padding:12vh max(4vw,16px) 0;max-width:1320px;margin-left:auto;margin-right:auto}
+.cover .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 28px}
+.cover h1{font:400 clamp(36px,4.6vw,68px)/1.04 'Instrument Serif',Georgia,serif;margin:0 0 9vh;max-width:18ch;letter-spacing:-.01em}
+.cover .label{display:flex;gap:56px;justify-content:flex-end;margin:22px 0 0;font-size:13px;line-height:1.5}
+.cover .label dt{color:var(--soft);font-size:11px;letter-spacing:.1em;text-transform:uppercase}.cover .label dd{margin:0}
+/* a view of the room: drawn placeholder until the real photo arrives */
+.room{margin:0;aspect-ratio:21/9}
+.room .art{position:absolute;inset:0;background:
+  linear-gradient(#2a2927,#2a2927) 20% 38%/13% 30% no-repeat,
+  linear-gradient(#b8ab97,#b8ab97) 48% 34%/19% 38% no-repeat,
+  linear-gradient(#77736b,#77736b) 75% 40%/8% 22% no-repeat,
+  linear-gradient(to bottom,var(--wall) 0 78%,#d7d1c6 78% 100%);transform:scale(1.06);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.room figcaption{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--soft);z-index:1}
+.room.tall{aspect-ratio:16/9}
+/* the blind: a grid of slats the colour of the wall; columns open left to right, the slats in each column in random order */
+.blind{position:relative;overflow:hidden}
+.blind .slats{position:absolute;inset:-1px;display:grid;pointer-events:none;z-index:2}
+.blind .slats i{background:var(--paper);outline:1px solid var(--paper);transform-origin:50% 0;transition:transform .95s cubic-bezier(.7,0,.2,1)}
+.blind.open .slats i{transform:scaleY(0)}
+.blind.open .art{transform:none}
+.plate{margin:110px 0 130px}
+@media (prefers-reduced-motion:reduce){.blind .slats{display:none}.room .art{transform:none}}
 /* card */
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-.ficha{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink);margin:72px 0 24px}
-.ficha div{padding:18px;border-right:2px solid var(--ink)}.ficha div:last-child{border-right:0}
+.ficha{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:0;border-top:1px solid var(--ink);margin:110px 0 24px}
+.ficha div{padding:18px 18px 18px 0;border-right:0}.ficha div:last-child{border-right:0}
 .ficha small{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:6px}
 .ficha p{margin:0;font:400 22px/1.2 'Instrument Serif',Georgia,serif}
 .ficha .big{color:var(--acc)}
@@ -53,55 +64,50 @@ a{color:inherit}
 /* pinned scroll by stages */
 .stages{display:grid;grid-template-columns:42% 1fr;gap:56px}
 .pin{position:sticky;top:56px;height:calc(100vh - 56px);display:flex;flex-direction:column;justify-content:center}
-.pin .n{font:400 clamp(110px,14vw,200px)/.8 'Instrument Serif',Georgia,serif;color:var(--acc);transition:opacity .25s}
+.pin .n{font:400 clamp(90px,11vw,160px)/.8 'Instrument Serif',Georgia,serif;color:var(--ink);transition:opacity .25s}
 .pin .t{font:italic 400 32px/1.1 'Instrument Serif',Georgia,serif;margin:14px 0 18px;transition:opacity .25s}
-.pin .bar2{display:flex;gap:6px}.pin .bar2 i{flex:1;height:3px;background:var(--line)}.pin .bar2 i.on{background:var(--ink)}
+.pin .bar2{display:flex;gap:6px}.pin .bar2 i{flex:1;height:1px;background:var(--line)}.pin .bar2 i.on{background:var(--ink)}
 .pin .vis{margin-top:26px;min-height:200px}
 .steps section{min-height:100vh;padding:22vh 0 10vh;border-top:1px solid var(--line)}
 .steps h2{font:400 40px/1.05 'Instrument Serif',Georgia,serif;margin:0 0 18px}
 .steps p{margin:0 0 14px;max-width:58ch}
 .steps ul{margin:0 0 14px;padding-left:1.1em;max-width:58ch}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px}
-.two div{border:2px solid var(--ink);padding:14px 16px}
+.two div{border:0;border-top:1px solid var(--ink);padding:14px 0}
 .two h3{margin:0 0 8px;font:500 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .two ul{margin:0;padding-left:1.1em;font-size:15px}
 /* system layers */
 .layers{display:flex;flex-direction:column;gap:6px;font-size:13px}
-.layers div{display:grid;grid-template-columns:110px 1fr;border:2px solid var(--ink);background:#fff}
-.layers b{background:var(--ink);color:var(--paper);font-weight:500;padding:8px 10px}
+.layers div{display:grid;grid-template-columns:110px 1fr;border:0;border-bottom:1px solid var(--line);background:transparent}
+.layers b{font-weight:500;padding:8px 0;color:var(--soft);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .layers span{padding:8px 10px}
-.layers .rev b{background:var(--acc)}
-.end{border-top:2px solid var(--ink);margin-top:40px;padding:90px 0 110px;text-align:center}
+.layers .rev b{color:var(--ink)}
+.end{border-top:1px solid var(--line);margin-top:40px;padding:90px 0 110px;text-align:center}
 .end h2{font:400 clamp(38px,5vw,72px)/1 'Instrument Serif',Georgia,serif;margin:0 0 26px}
 .cta{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:999px;padding:16px 26px;font-weight:500;font-size:15px}
 .end p{color:var(--soft);font-size:14px;margin-top:14px}
 @media (max-width:860px){
-  .cover{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 1fr 1fr}
-  .ficha{grid-template-columns:1fr 1fr}.ficha div:nth-child(2){border-right:0}.ficha div:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+  .bar{font-size:12px;white-space:nowrap}.bar nav{gap:12px}.bar>a{font-size:0}.bar>a::before{content:'← Home';font-size:12px}
+  .room{aspect-ratio:4/3}.cover .label{justify-content:flex-start;gap:28px;flex-wrap:wrap}
+  .ficha{grid-template-columns:1fr 1fr}.ficha div:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .stages{grid-template-columns:1fr}.pin{position:sticky;top:56px;height:auto;padding:14px 0;background:var(--paper);z-index:5;flex-direction:row;align-items:center;gap:14px}
   .pin .n{font-size:64px}.pin .t{font-size:22px;margin:0}.pin .vis,.pin .bar2{display:none}
   .steps section{min-height:auto;padding:40px 0}.two{grid-template-columns:1fr}
 }
-.enter{position:fixed;inset:0;z-index:100;background:var(--acc);display:none;align-items:center;padding-left:4vw;font:400 clamp(120px,24vw,360px)/.8 'Instrument Serif',Georgia,serif;color:#111;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.enter{position:fixed;inset:0;z-index:100;background:var(--paper);display:none;align-items:center;padding-left:4vw;font:italic 400 clamp(90px,16vw,240px)/.8 'Instrument Serif',Georgia,serif;color:#1a1a1a;clip-path:inset(0 0 0 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1);pointer-events:none}
 .enter.show{display:flex}.enter.out{clip-path:inset(0 0 100% 0)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.enter{display:none!important}}
 </style>
 </head>
 <body>
 <div class="enter" aria-hidden="true">Web</div>
-<header class="bar"><a href="index.html#proyectos">← Created by Rigo</a><nav><a href="index.html#proyectos" aria-current="page">Work</a><a href="index.html#sobre">About</a><a href="index.html#ideas">Notes</a><a href="../caso-galeria.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a></nav></header>
+<header class="bar"><a href="index.html">← Created by Rigo</a><nav><a href="index.html#proyectos" aria-current="page">Work</a><a href="index.html#sobre">About</a><a href="index.html#ideas">Notes</a><a href="../caso-galeria.html" hreflang="es" lang="es" aria-label="Versión en español">ES</a></nav></header>
 
-<!-- cover: grid → the same photo three times → one inverted → type in front → one flat colour → small info -->
 <section class="cover" aria-label="Case cover">
-  <div class="ph"></div>
-  <div class="ph inv"></div>
-  <div class="info"><span><b>Case 01</b><br>Contemporary art gallery · Central America</span><span>Website + content + social<br>2025–2026</span></div>
-  <div class="info" style="grid-column:span 2;justify-content:flex-end"><h1>A gallery that publishes every week without anyone running out of time for the art.</h1></div>
-  <div class="ph"></div>
-  <div class="ph" style="grid-column:span 2"></div>
-  <div class="info"><span class="scrollcue">Scroll: the case unfolds in six stages ↓</span></div>
-  <div class="ty" aria-hidden="true">Web</div>
-  <div class="co" aria-hidden="true"></div>
+  <p class="kicker">Case 01 · Contemporary art gallery · Central America</p>
+  <h1>A gallery that publishes every week without anyone running out of time for the art.</h1>
+  <figure class="room blind" data-cols="10" data-rows="6"><div class="art"></div><figcaption>Gallery view · to come</figcaption></figure>
+  <dl class="label"><div><dt>Project</dt><dd>Website + content + social</dd></div><div><dt>Years</dt><dd>2025–2026</dd></div><div><dt>Route</dt><dd>Six stages ↓</dd></div></dl>
 </section>
 
 <main class="wrap">
@@ -113,6 +119,7 @@ a{color:inherit}
     <div><small>Result</small><p class="big">2–3 posts a week with <span class="tbd">X</span> hours of human work.</p></div>
   </div>
   <p class="note">Estimated figures: there was no earlier website to compare against. The gallery stays anonymous by project decision.</p>
+  <figure class="room tall blind plate" data-cols="8" data-rows="5"><div class="art"></div><figcaption>Opening night · photo to come</figcaption></figure>
 
   <div class="stages">
     <aside class="pin" aria-hidden="true">
@@ -180,18 +187,26 @@ a{color:inherit}
   </section>
 </main>
 
-<template id="v-before"><svg viewBox="0 0 300 200" width="100%"><g fill="none" stroke="#111" stroke-width="2"><rect x="10" y="10" width="130" height="180"/><rect x="160" y="10" width="130" height="180" stroke-dasharray="6 6"/></g><text x="75" y="105" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22">Space · fairs</text><text x="225" y="100" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22" fill="#2b3fd6">website</text><text x="225" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#5f5c56">didn't exist</text></svg></template>
-<template id="v-problem"><svg viewBox="0 0 300 200" width="100%"><path d="M10 170 C60 60,90 60,120 130 S180 190,290 180" fill="none" stroke="#111" stroke-width="2"/><text x="10" y="30" font-family="Inter,sans-serif" font-size="12" fill="#5f5c56">wish to publish</text><text x="200" y="160" font-family="Instrument Serif,serif" font-size="20" fill="#2b3fd6">the site dies</text></svg></template>
-<template id="v-split"><svg viewBox="0 0 300 200" width="100%"><rect x="10" y="20" width="130" height="160" fill="#111"/><rect x="160" y="20" width="130" height="160" fill="none" stroke="#2b3fd6" stroke-width="3"/><text x="75" y="105" text-anchor="middle" fill="#f1efe9" font-family="Instrument Serif,serif" font-size="22">agents</text><text x="225" y="105" text-anchor="middle" fill="#2b3fd6" font-family="Instrument Serif,serif" font-size="22">people</text></svg></template>
+<template id="v-before"><svg viewBox="0 0 300 200" width="100%"><g fill="none" stroke="#111" stroke-width="2"><rect x="10" y="10" width="130" height="180"/><rect x="160" y="10" width="130" height="180" stroke-dasharray="6 6"/></g><text x="75" y="105" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22">Space · fairs</text><text x="225" y="100" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22" fill="#1a1a1a">website</text><text x="225" y="122" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#5f5c56">didn't exist</text></svg></template>
+<template id="v-problem"><svg viewBox="0 0 300 200" width="100%"><path d="M10 170 C60 60,90 60,120 130 S180 190,290 180" fill="none" stroke="#111" stroke-width="2"/><text x="10" y="30" font-family="Inter,sans-serif" font-size="12" fill="#5f5c56">wish to publish</text><text x="200" y="160" font-family="Instrument Serif,serif" font-size="20" fill="#1a1a1a">the site dies</text></svg></template>
+<template id="v-split"><svg viewBox="0 0 300 200" width="100%"><rect x="10" y="20" width="130" height="160" fill="#111"/><rect x="160" y="20" width="130" height="160" fill="none" stroke="#1a1a1a" stroke-width="3"/><text x="75" y="105" text-anchor="middle" fill="#f1efe9" font-family="Instrument Serif,serif" font-size="22">agents</text><text x="225" y="105" text-anchor="middle" fill="#1a1a1a" font-family="Instrument Serif,serif" font-size="22">people</text></svg></template>
 <template id="v-system"><div class="layers"><div><b>Model</b><span>Claude</span></div><div><b>Orchestration</b><span>Editorial agents in sequence · Instagram agent</span></div><div><b>Memory</b><span>Notion: references, published topics, tone</span></div><div><b>Tools</b><span>Webflow (CMS) · Google Analytics</span></div><div class="rev"><b>Review</b><span>A person approves · automatic check coming soon</span></div></div></template>
 <template id="v-results"><svg viewBox="0 0 300 200" width="100%"><g fill="#111">
-<rect x="20" y="150" width="24" height="30" opacity=".25"/><rect x="60" y="120" width="24" height="60"/><rect x="100" y="100" width="24" height="80"/><rect x="140" y="110" width="24" height="70"/><rect x="180" y="80" width="24" height="100"/><rect x="220" y="70" width="24" height="110" fill="#2b3fd6"/></g><text x="20" y="40" font-family="Instrument Serif,serif" font-size="22">posts / month</text><text x="20" y="60" font-family="Inter,sans-serif" font-size="11" fill="#5f5c56">illustrative · real figures to come</text></svg></template>
-<template id="v-learn"><svg viewBox="0 0 300 200" width="100%"><circle cx="150" cy="100" r="70" fill="none" stroke="#111" stroke-width="2"/><path d="M150 30 A70 70 0 0 1 220 100" fill="none" stroke="#2b3fd6" stroke-width="6"/><text x="150" y="96" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22">review</text><text x="150" y="118" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22">adjust</text></svg></template>
+<rect x="20" y="150" width="24" height="30" opacity=".25"/><rect x="60" y="120" width="24" height="60"/><rect x="100" y="100" width="24" height="80"/><rect x="140" y="110" width="24" height="70"/><rect x="180" y="80" width="24" height="100"/><rect x="220" y="70" width="24" height="110" fill="#1a1a1a"/></g><text x="20" y="40" font-family="Instrument Serif,serif" font-size="22">posts / month</text><text x="20" y="60" font-family="Inter,sans-serif" font-size="11" fill="#5f5c56">illustrative · real figures to come</text></svg></template>
+<template id="v-learn"><svg viewBox="0 0 300 200" width="100%"><circle cx="150" cy="100" r="70" fill="none" stroke="#111" stroke-width="2"/><path d="M150 30 A70 70 0 0 1 220 100" fill="none" stroke="#1a1a1a" stroke-width="6"/><text x="150" y="96" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22">review</text><text x="150" y="118" text-anchor="middle" font-family="Instrument Serif,serif" font-size="22">adjust</text></svg></template>
 
 <script>
 // arriving from the project list: the colour that opened on the home page lifts away like a curtain
 (()=>{const q=new URLSearchParams(location.search);if(!q.has('entrada'))return;const e=document.querySelector('.enter');e.classList.add('show');
   history.replaceState(null,'',location.pathname+location.hash);setTimeout(()=>e.classList.add('out'),160);setTimeout(()=>e.remove(),1100);})();
+// blinds: each view of the room opens when it comes into view
+{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const bo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('open');bo.unobserve(e.target);}},{threshold:.3});
+ for(const f of document.querySelectorAll('.blind')){if(reduce){f.classList.add('open');continue;}
+  const c=+f.dataset.cols||8,r=+f.dataset.rows||5,g=document.createElement('div');g.className='slats';g.setAttribute('aria-hidden','true');
+  g.style.gridTemplateColumns=`repeat(${c},1fr)`;g.style.gridTemplateRows=`repeat(${r},1fr)`;
+  for(let k=0;k<c*r;k++){const i=document.createElement('i');i.style.transitionDelay=`${(k%c)*80+Math.random()*320}ms`;g.appendChild(i);}
+  f.appendChild(g);bo.observe(f);}}
 // pinned scroll: the left column follows the step in view
 const pn=document.getElementById('pn'),pt=document.getElementById('pt'),pv=document.getElementById('pv'),bars=[...document.querySelectorAll('#pb i')];
 const secs=[...document.querySelectorAll('.steps section')];

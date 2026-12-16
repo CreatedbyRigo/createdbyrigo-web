@@ -22,9 +22,8 @@ COMMON = {
 
 TEXT = {
     "index.html": {
-        "Automatización": "Automation", "con ojo crítico.": "with a critical eye.",
-        "Sistemas diseñados para durar.": "Systems built to last.",
-        "Consultoría de IA para galerías de arte y empresas.": "AI consulting for art galleries and businesses.",
+        "¿Por dónde empezar": "Where do you start", "con la IA?": "with AI?", "Por tus procesos.": "With your processes.",
+        "Consultoría de IA para pymes: ordeno cómo trabajas y automatizo lo repetitivo.": "AI consulting for small businesses: I sort out how you work and automate the repetitive parts.",
         "La primera conversación es gratis": "The first conversation is free",
         "Panel de prueba (se quita al publicar)": "Test panel (removed before launch)",
         "Dirección": "Direction", "Sala": "Room", "Campo editado": "Edited field", "Letra": "Type",
@@ -83,7 +82,9 @@ TEXT = {
         "La primera conversación es gratis · Created by Rigo": "The first conversation is free · Created by Rigo",
     },
     "caso-galeria.html": {
-        "← Created by Rigo": "← Created by Rigo", "Caso 01": "Case 01",
+        "← Created by Rigo": "← Created by Rigo", "Caso 01": "Case 01", "Caso 01 · Galería de arte contemporáneo · Centroamérica": "Case 01 · Contemporary art gallery · Central America",
+        "Foto de sala · pendiente": "Gallery view · to come", "Foto de inauguración · pendiente": "Opening night · photo to come",
+        "Proyecto": "Project", "Años": "Years", "Recorrido": "Route", "Seis etapas ↓": "Six stages ↓",
         "Galería de arte contemporáneo · Centroamérica": "Contemporary art gallery · Central America",
         "Web + contenido + redes": "Website + content + social", "2025–2026": "2025–2026",
         "Una galería que publica cada semana sin que nadie se quede sin tiempo para el arte.":
@@ -169,22 +170,23 @@ WA_EN = "Hi%20Rigo%2C%20I%20found%20you%20through%20your%20website"
 RAW = {
     "index.html": [
         ('<html lang="es">', '<html lang="en">'),
-        ("<title>Created by Rigo · Automatización con ojo crítico</title>", "<title>Created by Rigo · Automation with a critical eye</title>"),
-        ('content="Consultoría de IA y automatización para galerías de arte y pymes. Documento cómo trabajas, automatizo lo repetitivo y dejo lo importante en tus manos. Primera conversación gratis."',
-         'content="AI and automation consulting for art galleries and small businesses. I document how you work, automate the repetitive parts and leave what matters in your hands. First conversation free."'),
+        ("<title>Created by Rigo · ¿Por dónde empezar con la IA? Por tus procesos</title>", "<title>Created by Rigo · Where do you start with AI? With your processes</title>"),
+        ('content="Consultoría de IA para pymes que no saben por dónde empezar: ordeno cómo trabaja tu empresa, automatizo lo repetitivo y dejo lo importante en tus manos. Primera conversación gratis."',
+         'content="AI consulting for small businesses that don\'t know where to start: I sort out how your company works, automate the repetitive parts and leave what matters in your hands. First conversation free."'),
         ('<link rel="canonical" href="https://createdbyrigo.com/">', '<link rel="canonical" href="https://createdbyrigo.com/en/">'),
         ('content="es_ES"', 'content="en_US"'),
-        ('content="Automatización con ojo crítico. Sistemas diseñados para durar."', 'content="Automation with a critical eye. Systems built to last."'),
-        ('content="Consultoría de IA y automatización para galerías de arte y pymes."', 'content="AI and automation consulting for art galleries and small businesses."'),
+        ('content="¿Por dónde empezar con la IA? Por tus procesos."', 'content="Where do you start with AI? With your processes."'),
+        ('content="Consultoría de IA para pymes: ordeno cómo trabajas y automatizo lo repetitivo."', 'content="AI consulting for small businesses: I sort out how you work and automate the repetitive parts."'),
         ('<meta property="og:url" content="https://createdbyrigo.com/">', '<meta property="og:url" content="https://createdbyrigo.com/en/">'),
         ('"jobTitle": "Consultor de IA y automatización"', '"jobTitle": "AI and automation consultant"'),
         ('"name": "Alicante, España"', '"name": "Alicante, Spain"'),
-        ('"description": "Consultoría de IA y automatización para galerías de arte y pymes: documentar cómo se trabaja, automatizar lo repetitivo y dejar las decisiones en manos de las personas."',
-         '"description": "AI and automation consulting for art galleries and small businesses: document how the work is done, automate the repetitive parts, and leave decisions with people."'),
+        ('"description": "Consultoría de IA para pymes que no saben por dónde empezar: ordenar cómo se trabaja, automatizar lo repetitivo y dejar las decisiones en manos de las personas."',
+         '"description": "AI consulting for small businesses that don\'t know where to start: sort out how the work is done, automate the repetitive parts, and leave decisions with people."'),
         ('"areaServed": ["España", "Latinoamérica"]', '"areaServed": ["Spain", "Latin America", "United States"]'),
         ('aria-label="Bandada de estorninos sobre un campo, con el cielo de la hora local del visitante"', 'aria-label="A flock of starlings over a field, under the sky of the visitor\'s local time"'),
         ('aria-label="Secciones"', 'aria-label="Sections"'), ('aria-label="Hora simulada"', 'aria-label="Simulated time"'),
         ('data-peek="Proyectos"', 'data-peek="Work"'), ('data-peek="Sobre mí"', 'data-peek="About"'), ('data-peek="Ideas"', 'data-peek="Notes"'),
+        ('aria-label="Created by Rigo, inicio"', 'aria-label="Created by Rigo, home"'),
         ('<a class="lang" href="en/" hreflang="en" lang="en" aria-label="English version">EN</a>', '<a class="lang" href="../" hreflang="es" lang="es" aria-label="Versión en español">ES</a>'),
         ('"automatización de procesos"', '"process automation"'), ('"agentes de IA"', '"AI agents"'),
         ('"galerías de arte contemporáneo", "curaduría", "comunicación cultural"', '"contemporary art galleries", "curating", "cultural communication"'),
@@ -204,6 +206,8 @@ RAW = {
         ('<meta property="og:url" content="https://createdbyrigo.com/caso-galeria">', '<meta property="og:url" content="https://createdbyrigo.com/en/gallery-case">'),
         ('<a href="en/gallery-case.html" hreflang="en" lang="en" aria-label="English version">', '<a href="../caso-galeria.html" hreflang="es" lang="es" aria-label="Versión en español">'),
         ('aria-label="Portada del caso"', 'aria-label="Case cover"'),
+        ('<a href="index.html">← Created by Rigo</a>', '<a href="index.html">← Created by Rigo</a>'),
+        ("content:'← Inicio'", "content:'← Home'"),
         ("Hola%20Rigo%2C%20vengo%20del%20caso%20de%20la%20galer%C3%ADa", "Hi%20Rigo%2C%20I%20just%20read%20the%20gallery%20case"),
     ],
 }
