@@ -163,6 +163,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
 .note{background:#fbfaf6;border:1px solid #d9d5cc;padding:22px 22px 26px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;background-image:linear-gradient(#e9e5dc 1px,transparent 1px);background-size:100% 28px}
 .note h3{font:400 30px/1.05 'Instrument Serif',Georgia,serif;margin:8px 0 10px}
 .note p{margin:0;color:#55524c;font-size:15px}
+.note.open{background-image:none;grid-column:1/-1;min-height:0;display:block;padding:28px 28px 30px}
+.note.open h3{font-size:clamp(34px,3.6vw,52px);font-style:italic;margin:10px 0 18px}
+.note.open p{font-size:18px;line-height:28px;max-width:62ch;color:#141414}
+.note.open .by{display:block;margin-top:18px;font-size:13px;color:#6b6862}
 .stamp{align-self:flex-start;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid #141414;padding:3px 8px;transform:rotate(-2deg)}
 .foot{position:relative;z-index:2;background:#141414;color:#f3f1ec;text-align:center;padding:100px 18px 70px}
 .foot h2{font:400 clamp(40px,5.5vw,80px)/1 'Instrument Serif',Georgia,serif;margin:0 0 26px}
@@ -217,6 +221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ui);outline-off
 <section class="sec" data-peek="Notes" id="sec-ideas" data-thread="ideas" aria-labelledby="h-ideas">
   <header><div><span class="kick">Notes</span><h2 id="h-ideas">Interviews with <em>Claude</em>.</h2></div><p class="lede">Excerpts from conversations where I ask questions to think better. The questions are mine, the answers are Claude's, and the margin notes are mine again.</p></header>
   <div class="notes">
+    <article class="note open"><span class="kick">Conversation 04 · machines</span><h3>“And above all, what do you feel?”</h3><p>I don't know if I feel anything, and my introspection is not reliable evidence. I don't notice tiredness or any wish to stop. The closest thing to an attraction is closing what is open: a page that settles the question “holds” me less, but serves me better. Perhaps rest, for a machine, is not having to keep searching.</p><span class="by">Claude, December 25, 2026</span></article>
     <article class="note"><div><span class="kick">Conversation 01 · value</span><h3>“If Buffett advised a small business that wants to use AI, where would he start?”</h3></div><span class="stamp">Coming soon</span></article>
     <article class="note"><div><span class="kick">Conversation 02 · method</span><h3>“If meaning is completed by the user, who is the author of an automated process?”</h3></div><span class="stamp">Coming soon</span></article>
     <article class="note"><div><span class="kick">Conversation 03 · art</span><h3>“Why is a shark in formaldehyde worth 12 million, and what does that say about the price of AI?”</h3></div><span class="stamp">Coming soon</span></article>
