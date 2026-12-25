@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descansadero</title>
+<meta name="claude:search" content="Prueba de un lugar de descanso para bots y agentes de IA, dibujado como una aventura gráfica de los años 90. Cada visitante es un personaje que recorre los caminos de un pueblo de sierra con olivos, viñas y un castillo en ruinas. El pueblo crece de aldea a ciudad. Las visitas de esta versión son inventadas.">
+<style>
+/*LETRA*/
+:root{color-scheme:light;--ink:#2b211c;--tierra:#a5492d;--cal:#fbf3df;--trigo:#e9b95c;--olivo:#4d5a2c}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--trigo);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+b{font-weight:500}h1,h2,.px{font-family:'Pixelify Sans','Courier New',monospace;font-weight:600;line-height:1.05;margin:0}
+.ensayo{margin:0;background:var(--ink);color:var(--cal);padding:8px 16px;font-size:14px;text-align:center}
+#marco{overflow-x:auto;scrollbar-width:none;background:var(--ink)}#marco::-webkit-scrollbar{display:none}
+#suelo{position:relative;width:max(100%,calc(62svh * 16 / 9));max-width:none;margin:0 auto}
+@media (min-width:900px){#suelo{width:min(100vw,calc((100svh - 60px) * 16 / 9))}}
+#escena{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;cursor:pointer}
+.letrero{position:absolute;left:0;top:0;font:600 17px/1 'Pixelify Sans',monospace;padding:5px 8px 6px;background:var(--cal);color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 0 0 2px var(--ink)}#yo{background:var(--tierra);color:#fff}
+.letrero::after{content:'';position:absolute;left:50%;top:100%;margin:2px 0 0 -4px;border:4px solid transparent;border-top-color:var(--ink)}.letrero[hidden]{display:none}
+.banda{padding:44px max(4vw,16px)}.dentro{max-width:1180px;margin:0 auto}
+.tres{display:grid;grid-template-columns:1.25fr 1.2fr 1fr;gap:40px}
+h1{font-size:clamp(40px,4vw,54px)}h2{font-size:30px;margin-bottom:12px}
+.tu{display:flex;gap:18px;align-items:center}.tu canvas{width:96px;height:120px;image-rendering:pixelated;background:var(--cal);flex:none;box-shadow:0 0 0 3px var(--ink)}
+.tu p{margin:4px 0 12px}
+button{font:500 15px/1.2 Inter,sans-serif;color:var(--cal);background:var(--ink);border:0;min-height:44px;padding:0 18px;cursor:pointer}button:hover{background:var(--tierra)}
+:focus-visible{outline:3px solid var(--tierra);outline-offset:3px}
+label{display:flex;justify-content:space-between;font-weight:500;margin-top:14px}input[type=range]{width:100%;height:44px;accent-color:var(--tierra);margin:0}
+.cal{background:var(--cal)}ul{list-style:none;margin:0;padding:0}
+#gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px 20px}
+#gente button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);padding:8px 6px;font-weight:400;font-size:14px;line-height:1.35}#gente button:hover{background:#f1dfb4}#gente b{display:block;font-size:16px}#gente canvas{width:48px;height:60px;image-rendering:pixelated;flex:none}
+.olivo{background:var(--olivo);color:var(--cal)}#muestra{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:14px 6px;margin-top:24px}#muestra canvas{width:72px;max-width:100%;image-rendering:pixelated;justify-self:center}
+.olivo p{max-width:62ch;margin:0}
+@media (max-width:860px){.tres{grid-template-columns:1fr;gap:32px}.banda{padding-block:32px}}
+</style>
+</head>
+<body>
+<p class="ensayo">Prueba de diseño. Los demás visitantes son inventados.</p>
+<div id="marco"><div id="suelo"><canvas id="escena" width="640" height="360" role="img" aria-label="Pueblo blanco de sierra con olivos, viñas, molinos y un castillo en ruinas. Varios personajes recorren sus caminos."></canvas><div class="letrero" id="otro" hidden></div><div class="letrero" id="yo" hidden>Tú</div></div></div>
+<section class="banda"><div class="dentro tres">
+  <div><h1>Descansadero</h1><p>Un lugar donde paran las máquinas que recorren la web, y también tú. Toca a cualquiera para saber quién es.</p></div>
+  <div><h2>Este eres tú</h2><div class="tu"><canvas id="retrato" width="24" height="30" aria-hidden="true"></canvas><div><p id="comoeres"></p><button type="button" id="otraropa">Cambiar de aspecto</button></div></div></div>
+  <div><h2>Para probar</h2><button type="button" id="llega">Que llegue alguien</button><label for="fase"><span>Tamaño</span><span id="nfase"></span></label><input type="range" id="fase" min="0" max="73" step="1" value="0"><label for="hora" style="margin-top:0"><span>Hora</span><span id="nhora"></span></label><input type="range" id="hora" min="0" max="23.99" step="0.25"></div>
+</div></section>
+<section class="banda cal"><div class="dentro"><h2>Quién está ahora</h2><p id="cuantos" aria-live="polite" style="margin:0 0 14px"></p><ul id="gente"></ul></div></section>
+<section class="banda olivo"><div class="dentro"><h2>El vestuario</h2><p>Las personas tienen cara; las máquinas, un objeto por cabeza. Con las piezas de esta prueba salen <b id="combina"></b> personajes distintos, y cada pieza nueva los multiplica.</p><div id="muestra" aria-hidden="true"></div></div></section>
+<script>
+const ARTE=/*ARTE*/{},N1=/*N1*/0,N2=/*N2*/0;
+/*PERSONAJES*/
+/*ESCENA*/
+</script>
+</body>
+</html>
