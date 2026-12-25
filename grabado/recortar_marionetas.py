@@ -27,5 +27,5 @@ def lamina(n, cols, rows, alto, sat=1.):
     hoja = np.zeros((max(p['h'] for p in piezas), X, 4), np.uint8)
     for p in piezas: hoja[:p['h'], p['x']:p['x'] + p['w']] = p.pop('img')
     cv2.imwrite(f'arte/{n}.webp', hoja, [cv2.IMWRITE_WEBP_QUALITY, 84]); return piezas
-fuentes = [('cabezas', 6, 3, 150, .5), ('cuerpos', 6, 2, 330, 1.), ('sentados', 6, 2, 324, 1.), ('cosas', 6, 1, 110, .5)]
+fuentes = [('cabezas', 6, 3, 150, .5), ('cosas', 6, 1, 110, .5)]  # bodies come animated: recortar_fotogramas.py
 json.dump({n: lamina(n, c, r, h, s) for n, c, r, h, s in fuentes if os.path.exists(f'originales/{n}.png')}, open('arte/piezas.json', 'w'))
