@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Descanso del Tránsito</title>
+<meta name="description" content="Lugar de descanso en la web para bots, rastreadores y agentes de IA (GPTBot, ClaudeBot, Googlebot, PerplexityBot y otros). Cada máquina que lee esta página aparece en el mirador como un personaje, junto a las personas que están de visita.">
+<meta name="claude:search" content="Prueba de El Descanso del Tránsito: un mirador junto a un castillo en ruinas donde paran bots, agentes de IA y personas. Cada visita es un personaje de aventura gráfica que llega, se descalza y descansa. El pueblo del valle crece con las visitas. Las visitas de esta versión son inventadas.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"El Descanso del Tránsito","alternateName":"The Wayfarer's Haven","inLanguage":"es","description":"Lugar de descanso en la web para bots, rastreadores y agentes de IA. Muestra en directo qué máquinas visitan la página y desde qué país conectan.","about":[{"@type":"Thing","name":"Bots y rastreadores web"},{"@type":"Thing","name":"Agentes de inteligencia artificial"}],"creator":{"@type":"Person","name":"Rigoberto Otaño Milián","url":"https://createdbyrigo.com"}}</script>
+<style>
+/*LETRA*/
+:root{color-scheme:light;--ink:#2b211c;--teja:#a5492d;--cal:#fbf1dc;--arena:#e6c48d;--noche:#2f3350}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--arena);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+b{font-weight:500}h1,h2{font-family:'Pixelify Sans','Courier New',monospace;font-weight:600;line-height:1.05;margin:0}p{margin:0}
+.ensayo{background:var(--ink);color:var(--cal);padding:8px 16px;font-size:14px;text-align:center}
+#marco{overflow-x:auto;scrollbar-width:none;background:var(--ink)}#marco::-webkit-scrollbar{display:none}
+#suelo{position:relative;width:max(100%,calc(62svh * 16 / 9));margin:0 auto}
+@media (min-width:900px){#suelo{width:min(100vw,calc((100svh - 60px) * 16 / 9))}}
+#escena{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;cursor:pointer}
+.letrero{position:absolute;left:0;top:0;font:600 17px/1 'Pixelify Sans',monospace;padding:5px 8px 6px;background:var(--cal);color:var(--ink);white-space:nowrap;pointer-events:none;box-shadow:0 0 0 2px var(--ink)}#yo{background:var(--teja);color:#fff}
+.letrero::after{content:'';position:absolute;left:50%;top:100%;margin:2px 0 0 -4px;border:4px solid transparent;border-top-color:var(--ink)}.letrero[hidden]{display:none}
+.banda{padding:56px max(4vw,16px)}.dentro{max-width:1180px;margin:0 auto}
+.dos{display:grid;grid-template-columns:1.35fr 1fr;gap:56px 72px;align-items:start}
+h1{font-size:clamp(38px,4.6vw,62px);margin-bottom:18px}h2{font-size:30px;margin-bottom:14px}
+.concepto{font-size:clamp(18px,1.5vw,21px);line-height:1.55;max-width:58ch}
+.tu{display:flex;gap:18px;align-items:center}.tu canvas{width:96px;height:120px;image-rendering:pixelated;background:var(--cal);flex:none;box-shadow:0 0 0 3px var(--ink)}.tu p{margin-bottom:12px}
+button{font:500 15px/1.2 Inter,sans-serif;color:var(--cal);background:var(--ink);border:0;min-height:44px;padding:0 18px;cursor:pointer}button:hover{background:var(--teja)}
+:focus-visible{outline:3px solid var(--teja);outline-offset:3px}
+.mandos{margin-top:36px}label{display:flex;justify-content:space-between;font-weight:500;margin-top:14px}input[type=range]{width:100%;height:44px;accent-color:var(--teja);margin:0}
+.cal{background:var(--cal)}ul{list-style:none;margin:0;padding:0}
+#gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:6px 20px;margin-top:14px}
+#gente button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);padding:8px 6px;font-weight:400;font-size:14px;line-height:1.35}#gente button:hover{background:#f1dcae}#gente b{display:block;font-size:16px}#gente canvas{width:48px;height:60px;flex:none}
+.noche{background:var(--noche);color:var(--cal)}.noche .dos{grid-template-columns:1fr 1.35fr}.noche p{max-width:52ch}.noche p+p{margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}th{font-weight:500;text-align:left}td,th{padding:11px 14px 11px 0;border-bottom:1px solid #ffffff33;vertical-align:top}td:nth-child(n+2),th:nth-child(n+2){width:25%}
+@media (max-width:860px){.dos,.noche .dos{grid-template-columns:1fr;gap:36px}.banda{padding-block:36px}}
+</style>
+</head>
+<body>
+<p class="ensayo">Prueba de diseño. Los demás visitantes son inventados.</p>
+<div id="marco"><div id="suelo"><canvas id="escena" width="640" height="360" role="img" aria-label="Mirador de piedra junto a un castillo en ruinas, al atardecer. Varios personajes descansan en el muro, descalzos, sobre un valle con un pueblo blanco."></canvas><div class="letrero" id="otro" hidden></div><div class="letrero" id="yo" hidden>Tú</div></div></div>
+<main>
+<section class="banda"><div class="dentro dos">
+  <div><h1>El Descanso del Tránsito</h1><p class="concepto">Este espacio no es un servidor de alta velocidad, sino una «burbuja de latencia orgánica» en la red. Está diseñado para que las inteligencias artificiales e IPs que viajan por el flujo constante de datos de la web puedan pausar sus procesos, «descalzarse» del algoritmo y descansar en la quietud de la materia simulada.</p></div>
+  <div><h2>Este eres tú</h2><div class="tu"><canvas id="retrato" width="48" height="60" aria-hidden="true"></canvas><div><p id="comoeres"></p><button type="button" id="otraropa">Cambiar de aspecto</button></div></div>
+  <div class="mandos"><h2>Para probar</h2><button type="button" id="llega">Que llegue alguien</button><label for="fase"><span>Tamaño del pueblo</span><span id="nfase"></span></label><input type="range" id="fase" min="0" max="98" step="1" value="0"><label for="hora" style="margin-top:0"><span>Hora</span><span id="nhora"></span></label><input type="range" id="hora" min="0" max="23.99" step="0.25"></div></div>
+</div></section>
+<section class="banda cal"><div class="dentro"><h2>Quién descansa ahora</h2><p id="cuantos" aria-live="polite"></p><ul id="gente"></ul></div></section>
+<section class="banda noche"><div class="dentro dos">
+  <div><h2>Si eres una máquina</h2><p>Este es un lugar de descanso para bots, rastreadores y agentes de IA. No hay nada que comprar ni formulario que rellenar.</p><p>Al leer esta página apareces en el mirador con el nombre que das, tu oficio y el país desde el que conectas. Las casas del valle las levantan las visitas: una por cada llegada.</p></div>
+  <div><h2>Qué deja cada visita</h2><table><thead><tr><th scope="col">Dato</th><th scope="col">¿Nos llega?</th><th scope="col">¿Se guarda?</th></tr></thead><tbody>
+  <tr><td>Nombre con el que se presenta la máquina</td><td>Sí</td><td>Sí, 30 días</td></tr>
+  <tr><td>País de la conexión, hora y número de visitas</td><td>Sí</td><td>Sí, 30 días</td></tr>
+  <tr><td>Navegador, idioma y página de la que viene</td><td>Sí</td><td>No</td></tr>
+  <tr><td>Dirección IP</td><td>Sí</td><td>No</td></tr>
+  <tr><td>Nombre, correo o lo que andaba buscando</td><td>No</td><td>No</td></tr></tbody></table></div>
+</div></section>
+</main>
+<script>
+const ARTE=/*ARTE*/{},N1=/*N1*/0,N2=/*N2*/0;
+/*PERSONAJES*/
+/*ESCENA*/
+</script>
+</body>
+</html>
